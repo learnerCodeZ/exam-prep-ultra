@@ -5,8 +5,9 @@ const NPOINT_URL = '';
 
 // 内置题库（随仓库发布的 data/ JSON）
 const BUILTIN_BANKS = {
-  'python-programming': { name: 'Python 程序设计（默认）', path: 'data/python-programming.json' },
-  default: { name: '大学英语4', path: 'data/default.json' },
+  'python-programming': { name: 'Python 程序设计（默认）', path: 'data/python-programming.json', icon: '🐍' },
+  wsn: { name: '无线传感器网络', path: 'data/wsn.json', icon: '📡' },
+  default: { name: '大学英语4', path: 'data/default.json', icon: '📚' },
 };
 const builtinCounts = {};
 
@@ -29,10 +30,16 @@ let state = {
   mode: 'practice',
   typeName: '',    // 当前选中的题型名称
   chapter: 'all',  // 当前选中的章节
+  search: '',      // 关键词搜索过滤
   idx: 0,
   selected: null,
   answered: false,
-  revealed: false,   // 是否已展开答案（查看答案）
+  revealed: false,       // 是否已展开答案（查看答案）
+  revealedBlanks: {},    // 自由填空单空展开状态
+  ffInputMode: false,    // 自由填空是否处于填空自测模式
+  ffInputs: {},          // 自由填空当前题自测输入
+  ffChecked: false,      // 自由填空当前题是否已核对
+  essayHintShown: false, // 大题要点提示是否展开
   list: [],
   bank: null,        // {id, name, questions}
   questions: [],
@@ -102,11 +109,18 @@ async function loadBank(bankId) {
   state.fav = JSON.parse(localStorage.getItem(LS.fav(bank.id)) || '{}');
   state.editedAnswers = JSON.parse(localStorage.getItem(LS.answers(bank.id)) || '{}');
 
-  // 选择该题库第一个可用题型
+  // 选择该题库第一个可用题型，切换题库时清空搜索和自测模式
   const firstTypeName = getTypeNames()[0] || '';
   state.typeName = firstTypeName;
   state.chapter = 'all';
   state.mode = 'practice';
+  document.querySelectorAll('.mode-tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.mode === 'practice');
+  });
+  state.search = '';
+  state.ffInputMode = false;
+  const searchInp = document.getElementById('searchInput');
+  if (searchInp) searchInp.value = '';
   buildList();
   renderChapters();
   renderTabs();
@@ -237,8 +251,10 @@ async function loadApiBanks() {
 }
 
 function renderBankItem(id, name, count, isActive, deletable) {
-  const iconChar = isActive ? '📖' : (id === 'default' ? '📚' : '📘');
-  const canRename = id !== 'default' && !BUILTIN_BANKS[id];
+  const builtinMeta = BUILTIN_BANKS[id];
+  const iconChar = isActive ? '📖' : ((builtinMeta && builtinMeta.icon) || (id === 'default' ? '📚' : '📘'));
+  const canRename = id !== 'default' && !builtinMeta;
+  const canAppend = !builtinMeta || id === 'default';
   const countText = count == null ? '内置题库' : `${count} 题`;
   return `<div class="sidebar-bank-item ${isActive?'active':''}" onclick="switchBank('${id}')">
     <div class="bank-icon">${iconChar}</div>
@@ -247,7 +263,7 @@ function renderBankItem(id, name, count, isActive, deletable) {
       <div class="bank-count">${countText}</div>
     </div>
     ${canRename ? `<button class="bank-rename" onclick="event.stopPropagation();startRename('${id}','${escapeHtml(name)}')" title="重命名">✎</button>` : ''}
-    <button class="bank-append" onclick="event.stopPropagation();openAppend('${id}')" title="追加题目">+</button>
+    ${canAppend ? `<button class="bank-append" onclick="event.stopPropagation();openAppend('${id}')" title="追加题目">+</button>` : ''}
     ${deletable ? `<button class="bank-del" onclick="event.stopPropagation();deleteBankUI('${id}')">✕</button>` : ''}
   </div>`;
 }
@@ -355,20 +371,101 @@ function renderTabs() {
   tabs.innerHTML = html;
 }
 
+function resetQuestionUIState() {
+  state.selected = null;
+  state.answered = false;
+  state.revealed = false;
+  state.revealedBlanks = {};
+  state.ffInputs = {};
+  state.ffChecked = false;
+  state.essayHintShown = false;
+}
+
+function getSearchableText(q) {
+  const parts = [
+    q.stem, q.passage, q.title, q.answer, q.answerNote, q.source, q.diagram,
+    q.chapter, q.typeName, q.kind,
+    q.number != null ? String(q.number) : '',
+  ];
+  if (Array.isArray(q.keyPoints)) parts.push(...q.keyPoints);
+  if (Array.isArray(q.subQuestions)) parts.push(...q.subQuestions);
+  if (q.blanks && typeof q.blanks === 'object') parts.push(...Object.values(q.blanks));
+  if (q.accept && typeof q.accept === 'object') {
+    for (const v of Object.values(q.accept)) {
+      if (Array.isArray(v)) parts.push(...v);
+      else if (v != null) parts.push(v);
+    }
+  }
+  if (Array.isArray(q.options)) {
+    for (const o of q.options) {
+      if (o && o.text) parts.push(o.text);
+      if (o && o.zh) parts.push(o.zh);
+    }
+  }
+  return parts.filter(Boolean).join('\n').toLowerCase();
+}
+
+function matchesSearch(q, query) {
+  const terms = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return true;
+  const hay = getSearchableText(q);
+  return terms.every(t => hay.includes(t));
+}
+
+function onSearchInput(val) {
+  state.search = String(val || '').trim();
+  buildList();
+}
+
+function clearSearch() {
+  state.search = '';
+  const inp = document.getElementById('searchInput');
+  if (inp) inp.value = '';
+  buildList();
+}
+
+function updateSearchUI() {
+  const clearBtn = document.getElementById('searchClear');
+  const meta = document.getElementById('searchMeta');
+  if (clearBtn) clearBtn.style.display = state.search ? 'flex' : 'none';
+  if (meta) {
+    meta.textContent = state.search ? `${state.list.length} 题` : '';
+  }
+}
+
+function jumpToSearchMatch() {
+  if (!state.search) return;
+  const matched = state.questions.find(q => matchesSearch(q, state.search));
+  if (!matched) return;
+  state.chapter = 'all';
+  state.mode = 'practice';
+  state.typeName = matched.typeName || '未分类';
+  document.querySelectorAll('.mode-tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.mode === 'practice');
+  });
+  renderChapters();
+  renderTabs();
+  buildList();
+  updateHeader();
+}
+
 function buildList() {
   let arr = getChapterQuestions().filter(q => (q.typeName || '未分类') === state.typeName);
   if (state.mode === 'wrong') {
     arr = arr.filter(q => state.wrong[q.id]);
   } else if (state.mode === 'fav') {
     arr = arr.filter(q => state.fav[q.id]);
-  } else if (state.mode === 'random') {
+  }
+  if (state.search) {
+    arr = arr.filter(q => matchesSearch(q, state.search));
+  }
+  if (state.mode === 'random') {
     arr = [...arr].sort(() => Math.random() - 0.5);
   }
   state.list = arr;
   state.idx = 0;
-  state.selected = null;
-  state.answered = false;
-  state.revealed = false;
+  resetQuestionUIState();
+  updateSearchUI();
   render();
 }
 
@@ -396,16 +493,28 @@ function updateStats() {
 function render() {
   const content = document.getElementById('content');
   if (state.list.length === 0) {
-    content.innerHTML = `<div class="empty">${
-      state.mode === 'wrong' ? '错题本为空，快去刷题吧！' :
-      state.mode === 'fav' ? '收藏夹为空' : '暂无题目'
-    }</div>`;
+    if (state.search) {
+      const bankHits = state.questions.filter(q => matchesSearch(q, state.search)).length;
+      content.innerHTML = `<div class="empty">
+        <div>当前筛选下未找到包含“${escapeHtml(state.search)}”的题目${bankHits > 0 ? `（全题库共 ${bankHits} 题匹配）` : ''}</div>
+        <div class="empty-actions">
+          ${bankHits > 0 ? '<button class="empty-btn primary" onclick="jumpToSearchMatch()">在全题库中查看</button>' : ''}
+          <button class="empty-btn" onclick="clearSearch()">清除搜索</button>
+        </div>
+      </div>`;
+    } else {
+      content.innerHTML = `<div class="empty">${
+        state.mode === 'wrong' ? '错题本为空，快去刷题吧！' :
+        state.mode === 'fav' ? '收藏夹为空' : '暂无题目'
+      }</div>`;
+    }
     updateStats();
     return;
   }
   const q = state.list[state.idx];
   if (q.type === 'programming') renderProgramming(q, content);
   else if (q.type === 'freefill') renderFreeFill(q, content);
+  else if (q.type === 'essay') renderEssay(q, content);
   else if (q.wordBank) renderFillBlank(q, content);
   else renderChoice(q, content);
   updateStats();
@@ -476,7 +585,7 @@ function questionTag(q) {
   if (q.typeName) parts.push(q.typeName);
   if (q.kind && q.kind !== q.typeName) parts.push(q.kind);
   if (q.number) parts.push('第' + q.number + '题');
-  if (q.passage && typeof q.passage === 'string' && q.passage.length <= 20) parts.push(q.passage);
+  if (q.type !== 'freefill' && q.passage && typeof q.passage === 'string' && q.passage.length <= 20) parts.push(q.passage);
   if (isAnswerEdited(q)) parts.push('✎');
   return escapeHtml(parts.join(' · '));
 }
@@ -621,34 +730,190 @@ function restoreFillResult(q) {
   }
 }
 
-// ---------- 自由填空（只看答案，不判对错）----------
+// ---------- 自由填空（点空背诵 + 可选填空自测）----------
+function normalizeFreeFillBasic(s) {
+  return String(s == null ? '' : s)
+    .replace(/\u3000/g, ' ')
+    .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .toLowerCase()
+    .replace(/\s+/g, '');
+}
+
+function stripFreeFillPunct(s) {
+  return s
+    .replace(/[。、；：！？“”‘’"'《》【】;:!?·—–]/g, '')
+    .replace(/\.+$/g, '');
+}
+
+function isFreeFillBlankCorrect(q, num, userVal) {
+  const uBasic = normalizeFreeFillBasic(userVal);
+  if (!uBasic) return false;
+  const blanks = q.blanks || {};
+  const candidates = [];
+  if (blanks[num] != null) candidates.push(blanks[num]);
+  if (q.accept && Array.isArray(q.accept[num])) candidates.push(...q.accept[num]);
+  const uStripped = stripFreeFillPunct(uBasic);
+  for (const cand of candidates) {
+    const cBasic = normalizeFreeFillBasic(cand);
+    if (!cBasic) continue;
+    if (uBasic === cBasic) return true;
+    const cStripped = stripFreeFillPunct(cBasic);
+    if (cStripped && uStripped === cStripped) return true;
+  }
+  return false;
+}
+
+function toggleBlank(num) {
+  const q = state.list[state.idx];
+  if (!q || q.type !== 'freefill') return;
+  const blankKeys = Object.keys(q.blanks || {});
+  if (state.revealed) {
+    state.revealed = false;
+    state.revealedBlanks = {};
+    for (const k of blankKeys) {
+      if (k !== num) state.revealedBlanks[k] = true;
+    }
+  } else {
+    state.revealedBlanks[num] = !state.revealedBlanks[num];
+    if (blankKeys.length > 0 && blankKeys.every(k => state.revealedBlanks[k])) {
+      state.revealed = true;
+      state.revealedBlanks = {};
+    }
+  }
+  render();
+}
+
+function toggleFreeFillMode() {
+  state.ffInputMode = !state.ffInputMode;
+  state.ffChecked = false;
+  render();
+  if (state.ffInputMode) {
+    const first = document.querySelector('#ffPassage .ff-input');
+    if (first) first.focus();
+  }
+}
+
+function onFreeFillInput(num, value) {
+  state.ffInputs[num] = value;
+  if (state.ffChecked) {
+    state.ffChecked = false;
+    document.querySelectorAll('#ffPassage .ff-input').forEach(el => {
+      el.classList.remove('correct', 'wrong');
+    });
+    const box = document.getElementById('answerBox');
+    if (box) {
+      box.className = 'answer-box show';
+      box.innerHTML = '<span class="label">自测</span> 在上方空格输入答案，按 Enter 跳转或点击“核对答案”';
+    }
+  }
+}
+
+function onFreeFillKeydown(e, num) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const inputs = Array.from(document.querySelectorAll('#ffPassage .ff-input'));
+  const idx = inputs.findIndex(el => el.dataset.num === String(num));
+  if (idx >= 0 && idx < inputs.length - 1) {
+    inputs[idx + 1].focus();
+  } else {
+    checkFreeFill();
+  }
+}
+
+function checkFreeFill() {
+  const q = state.list[state.idx];
+  if (!q || q.type !== 'freefill') return;
+  state.revealed = false;
+  state.ffChecked = true;
+  render();
+}
+
+function resetFreeFillInputs() {
+  state.ffInputs = {};
+  state.ffChecked = false;
+  render();
+  const first = document.querySelector('#ffPassage .ff-input');
+  if (first) first.focus();
+}
+
 function renderFreeFill(q, content) {
   const blanks = q.blanks || {};
+  const blankKeys = Object.keys(blanks).sort((a, b) => Number(a) - Number(b));
+  const hasBlanks = blankKeys.length > 0;
+  const multiBlank = blankKeys.length > 1;
+  const isInputMode = state.ffInputMode && hasBlanks;
+
   let passage = escapeHtml(q.passage || '');
   passage = passage.replace(/\{\{(\d+)\}\}/g, (m, num) => {
     const ans = blanks[num] ?? '';
-    if (state.revealed) return `<span class="ff-blank revealed">${escapeHtml(ans)}</span>`;
-    return `<span class="ff-blank" onclick="toggleReveal()" title="点击查看答案">____</span>`;
+    const numTag = multiBlank ? `<span class="ff-blank-num">${num}</span>` : '';
+    if (isInputMode) {
+      const userVal = state.ffInputs[num] || '';
+      let cls = 'ff-input';
+      if (state.ffChecked) cls += isFreeFillBlankCorrect(q, num, userVal) ? ' correct' : ' wrong';
+      return `<span class="ff-input-wrap">${numTag}<input type="text" class="${cls}" data-num="${num}" value="${escapeHtml(userVal)}" placeholder="空${num}" autocomplete="off" oninput="onFreeFillInput('${num}', this.value)" onkeydown="onFreeFillKeydown(event, '${num}')"></span>`;
+    }
+    const isShown = state.revealed || !!state.revealedBlanks[num];
+    if (isShown) {
+      return `<span class="ff-blank revealed" onclick="toggleBlank('${num}')" title="点击隐藏此空">${numTag}${escapeHtml(ans)}</span>`;
+    }
+    return `<span class="ff-blank" onclick="toggleBlank('${num}')" title="点击查看此空答案">${numTag}____</span>`;
   });
 
   const isFav = state.fav[q.id];
-  const answerText = Object.keys(blanks)
-    .sort((a, b) => Number(a) - Number(b))
-    .map(n => `(${n}) ${escapeHtml(blanks[n])}`)
-    .join('　');
+  const metaHtml = `${q.source ? `<div class="answer-source">📖 出处：${escapeHtml(q.source)}</div>` : ''}${q.answerNote ? `<div class="answer-note">${escapeHtml(q.answerNote)}</div>` : ''}`;
+
+  let answerBoxCls = 'answer-box show';
+  let answerBoxHtml = '';
+
+  if (isInputMode && state.ffChecked) {
+    let correctCount = 0;
+    const rows = blankKeys.map(n => {
+      const userVal = (state.ffInputs[n] || '').trim();
+      const ok = isFreeFillBlankCorrect(q, n, userVal);
+      if (ok) correctCount++;
+      const prefix = multiBlank ? `<b>(${n})</b> ` : '';
+      return ok
+        ? `<div class="ff-check-item ok">${prefix}✓ ${escapeHtml(blanks[n])}</div>`
+        : `<div class="ff-check-item bad">${prefix}✗ 你的「${escapeHtml(userVal || '未填')}」 → 参考：<b>${escapeHtml(blanks[n])}</b></div>`;
+    }).join('');
+    const allRight = correctCount === blankKeys.length;
+    answerBoxCls = 'answer-box show ' + (allRight ? 'correct' : 'wrong');
+    answerBoxHtml = `<span class="label">${allRight ? '全部正确！' : `核对结果：${correctCount}/${blankKeys.length} 空正确`}</span><div class="ff-check-list">${rows}</div>${metaHtml}`;
+  } else if (state.revealed) {
+    answerBoxCls = 'answer-box show correct';
+    if (hasBlanks) {
+      const answerBody = multiBlank
+        ? `<div class="ff-answer-list">${blankKeys.map(n => `<span class="ff-answer-item"><b>(${n})</b> ${escapeHtml(blanks[n])}</span>`).join('')}</div>`
+        : ` ${escapeHtml(blanks[blankKeys[0]])}`;
+      answerBoxHtml = `<span class="label">答案</span>${answerBody}${metaHtml}`;
+    } else {
+      const fallbackAns = q.answer ? `<div class="ff-answer-text">${escapeHtml(q.answer)}</div>` : '';
+      answerBoxHtml = `<span class="label">参考说明</span>${fallbackAns}${metaHtml || (!fallbackAns ? ' 暂无补充说明' : '')}`;
+    }
+  } else if (!hasBlanks) {
+    answerBoxHtml = '<span class="label">提示</span> 本题无待填空位，点击“查看答案”查看教材说明';
+  } else if (isInputMode) {
+    answerBoxHtml = '<span class="label">自测</span> 在上方空格输入答案，按 Enter 跳转或点击“核对答案”';
+  } else {
+    const shownCount = blankKeys.filter(n => state.revealedBlanks[n]).length;
+    answerBoxHtml = shownCount > 0
+      ? `<span class="label">提示</span> 已查看 ${shownCount}/${blankKeys.length} 空 · 点击单个空格切换，或“查看答案”展开全部与出处`
+      : '<span class="label">提示</span> 点击单个空格逐空查看，或点“查看答案”展开全部（快捷键 Space）';
+  }
 
   content.innerHTML = `
     <div class="card">
-      <span class="q-tag">${questionTag(q)}</span>
+      <div class="q-card-head">
+        <span class="q-tag">${questionTag(q)}</span>
+        ${hasBlanks ? `<button type="button" class="btn-mode-toggle ${isInputMode ? 'active' : ''}" onclick="toggleFreeFillMode()">${isInputMode ? '👁 点空模式' : '✎ 填空自测'}</button>` : ''}
+      </div>
       ${(q.images && q.images.length) ? q.images.map(src =>
         `<div class="ff-image"><img src="${escapeHtml(src)}" alt="题目配图"></div>`).join('') : ''}
       <div class="ff-passage" id="ffPassage">${passage}</div>
-      <div class="answer-box show ${state.revealed ? 'correct' : ''}">
-        ${state.revealed
-          ? `<span class="label">答案</span> ${answerText}${q.answerNote ? `<div class="answer-note">${escapeHtml(q.answerNote)}</div>` : ''}`
-          : '<span class="label">提示</span> 点击“查看答案”或直接点击空格显示答案'}
-      </div>
+      <div class="${answerBoxCls}" id="answerBox">${answerBoxHtml}</div>
       <div class="actions">
+        ${isInputMode ? '<button class="btn-check" onclick="checkFreeFill()">✓ 核对答案</button><button class="btn-reset-ff" onclick="resetFreeFillInputs()">清空</button>' : ''}
         <button class="btn-next" onclick="nextQ()">下一题</button>
         <button class="btn-fav" onclick="toggleFav()">${isFav?'★ 收藏中':'☆ 收藏'}</button>
         <button class="btn-reveal" onclick="toggleReveal()">${state.revealed?'隐藏答案':'查看答案'}</button>
@@ -657,6 +922,76 @@ function renderFreeFill(q, content) {
         <button onclick="prevQ()" ${state.idx===0?'disabled':''}>上一题</button>
         <span class="nav-pos" onclick="openQmap()">${state.idx+1} / ${state.list.length}</span>
         <button onclick="nextQ()" ${state.idx===state.list.length-1?'disabled':''}>下一题</button>
+      </div>
+    </div>`;
+}
+
+// ---------- 大题（简答 / 分析 / 计算）----------
+function toggleEssayHint() {
+  state.essayHintShown = !state.essayHintShown;
+  render();
+}
+
+function renderEssay(q, content) {
+  const isFav = state.fav[q.id];
+  const hasKeyPoints = Array.isArray(q.keyPoints) && q.keyPoints.length > 0;
+  const showKeyPoints = hasKeyPoints && (state.essayHintShown || state.revealed);
+
+  const titleHtml = q.title ? `<h3 class="essay-title">${escapeHtml(q.title)}</h3>` : '';
+  const subQsHtml = (Array.isArray(q.subQuestions) && q.subQuestions.length)
+    ? `<ol class="essay-subqs">${q.subQuestions.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>`
+    : '';
+  const diagramHtml = q.diagram ? `<pre class="essay-diagram">${escapeHtml(q.diagram)}</pre>` : '';
+  const imagesHtml = (q.images && q.images.length)
+    ? q.images.map(src => `<div class="ff-image"><img src="${escapeHtml(src)}" alt="题目配图"></div>`).join('')
+    : '';
+
+  const keyPointsHtml = showKeyPoints ? `
+    <div class="essay-keypoints">
+      <div class="essay-box-title">💡 核心要点 / 采分点</div>
+      <ol class="essay-kp-list">${q.keyPoints.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ol>
+    </div>` : '';
+
+  const metaHtml = `${q.source ? `<div class="answer-source">📖 出处：${escapeHtml(q.source)}</div>` : ''}${q.answerNote ? `<div class="answer-note">${escapeHtml(q.answerNote)}</div>` : ''}`;
+
+  let answerSectionHtml = '';
+  if (state.revealed) {
+    const ansBody = q.answer
+      ? `<div class="essay-answer-body">${escapeHtml(q.answer)}</div>`
+      : (!hasKeyPoints ? '<div class="essay-answer-body">暂无参考答案</div>' : '');
+    answerSectionHtml = `
+      <div class="essay-answer">
+        <div class="essay-box-title">✅ 参考答案</div>
+        ${ansBody}
+        ${metaHtml}
+      </div>`;
+  } else if (!showKeyPoints) {
+    answerSectionHtml = `
+      <div class="answer-box show essay-prompt">
+        <span class="label">提示</span> 先独立思考作答，${hasKeyPoints ? '可点“要点提示”回忆采分点，或' : '点击'}“查看答案”对照参考答案（快捷键 Space）
+      </div>`;
+  }
+
+  content.innerHTML = `
+    <div class="card essay-card">
+      <span class="q-tag">${questionTag(q)}</span>
+      ${titleHtml}
+      <div class="essay-stem">${escapeHtml(q.stem || '')}</div>
+      ${subQsHtml}
+      ${diagramHtml}
+      ${imagesHtml}
+      ${keyPointsHtml}
+      ${answerSectionHtml}
+      <div class="actions">
+        <button class="btn-next" onclick="nextQ()">下一题</button>
+        <button class="btn-fav" onclick="toggleFav()">${isFav ? '★ 收藏中' : '☆ 收藏'}</button>
+        ${hasKeyPoints && !state.revealed ? `<button class="btn-hint" onclick="toggleEssayHint()">${state.essayHintShown ? '隐藏要点' : '💡 要点提示'}</button>` : ''}
+        <button class="btn-reveal" onclick="toggleReveal()">${state.revealed ? '隐藏答案' : '查看答案'}</button>
+      </div>
+      <div class="nav-bar">
+        <button onclick="prevQ()" ${state.idx === 0 ? 'disabled' : ''}>上一题</button>
+        <span class="nav-pos" onclick="openQmap()">${state.idx + 1} / ${state.list.length}</span>
+        <button onclick="nextQ()" ${state.idx === state.list.length - 1 ? 'disabled' : ''}>下一题</button>
       </div>
     </div>`;
 }
@@ -746,6 +1081,9 @@ function showResult(q) {
 // 查看 / 隐藏答案（不判分、不记入错题）
 function toggleReveal() {
   state.revealed = !state.revealed;
+  state.revealedBlanks = {};
+  state.ffChecked = false;
+  if (!state.revealed) state.essayHintShown = false;
   render();
 }
 
@@ -780,9 +1118,7 @@ function toggleFav() {
 function nextQ() {
   if (state.idx < state.list.length - 1) {
     state.idx++;
-    state.selected = null;
-    state.answered = false;
-    state.revealed = false;
+    resetQuestionUIState();
     render();
   }
 }
@@ -790,9 +1126,7 @@ function nextQ() {
 function prevQ() {
   if (state.idx > 0) {
     state.idx--;
-    state.selected = null;
-    state.answered = false;
-    state.revealed = false;
+    resetQuestionUIState();
     render();
   }
 }
@@ -809,30 +1143,41 @@ function openQmap() {
   const q = state.list[state.idx];
   title.textContent = `${q.typeName || '题目'} · 共 ${state.list.length} 题 · 题目导航`;
 
-  const groups = [];
-  state.list.forEach((item, idx) => {
-    const chapter = item.chapter || '未分类';
-    let group = groups[groups.length - 1];
-    if (!group || group.chapter !== chapter) {
-      group = { chapter, items: [] };
-      groups.push(group);
-    }
-    group.items.push({ item, idx });
-  });
-
   let html = '';
-  for (const group of groups) {
-    if (groups.length > 1) {
-      html += `<div class="qmap-group-title">${escapeHtml(group.chapter)}<span>${group.items.length} 题</span></div>`;
-    }
+  if (state.mode === 'random') {
     html += '<div class="qmap-items">';
-    for (const { item, idx } of group.items) {
+    state.list.forEach((item, idx) => {
       let cls = 'qmap-item';
       if (idx === state.idx) cls += ' current';
-      const label = item.number || idx + 1;
-      html += `<div class="${cls}" onclick="jumpTo(${idx})">${label}</div>`;
-    }
+      html += `<div class="${cls}" onclick="jumpTo(${idx})">${idx + 1}</div>`;
+    });
     html += '</div>';
+  } else {
+    const groups = [];
+    state.list.forEach((item, idx) => {
+      const chapter = item.chapter || '未分类';
+      let group = groups[groups.length - 1];
+      if (!group || group.chapter !== chapter) {
+        group = { chapter, items: [] };
+        groups.push(group);
+      }
+      group.items.push({ item, idx });
+    });
+
+    for (const group of groups) {
+      html += '<div class="qmap-group">';
+      if (groups.length > 1) {
+        html += `<div class="qmap-group-title">${escapeHtml(group.chapter)}<span>${group.items.length} 题</span></div>`;
+      }
+      html += '<div class="qmap-items">';
+      for (const { item, idx } of group.items) {
+        let cls = 'qmap-item';
+        if (idx === state.idx) cls += ' current';
+        const label = item.number != null ? item.number : idx + 1;
+        html += `<div class="${cls}" onclick="jumpTo(${idx})">${escapeHtml(label)}</div>`;
+      }
+      html += '</div></div>';
+    }
   }
   grid.innerHTML = html;
   overlay.classList.add('show');
@@ -845,9 +1190,7 @@ function closeQmap(e) {
 
 function jumpTo(idx) {
   state.idx = idx;
-  state.selected = null;
-  state.answered = false;
-  state.revealed = false;
+  resetQuestionUIState();
   document.getElementById('qmapOverlay').classList.remove('show');
   render();
 }
@@ -1227,8 +1570,16 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     return;
   }
+  // Space 展开 / 隐藏答案（填空 / 大题）
+  if ((e.code === 'Space' || e.key === ' ') && (q.type === 'freefill' || q.type === 'essay')) {
+    if (!['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)) {
+      toggleReveal();
+      e.preventDefault();
+    }
+    return;
+  }
   // 数字键 1-4 选择选项（选择题）
-  if (['1','2','3','4'].includes(e.key) && !state.answered && !q.wordBank) {
+  if (['1','2','3','4'].includes(e.key) && !state.answered && !q.wordBank && q.type !== 'freefill' && q.type !== 'essay') {
     const letters = q.options ? q.options.map(o => o.letter) : [];
     const idx = parseInt(e.key) - 1;
     if (idx < letters.length) {
