@@ -7,6 +7,8 @@ const NPOINT_URL = '';
 const BUILTIN_BANKS = {
   'python-programming': { name: 'Python 程序设计（默认）', path: 'data/python-programming.json', icon: '🐍' },
   wsn: { name: '无线传感器网络', path: 'data/wsn.json', icon: '📡' },
+  'iot-comm': { name: '物联网通信技术', path: 'data/iot-comm.json', icon: '📶' },
+  'co-arch': { name: '计算机组成原理', path: 'data/co-arch.json', icon: '💻' },
   default: { name: '大学英语4', path: 'data/default.json', icon: '📚' },
 };
 const builtinCounts = {};
@@ -33,6 +35,7 @@ let state = {
   search: '',      // 关键词搜索过滤
   idx: 0,
   selected: null,
+  multiSelected: [],
   answered: false,
   revealed: false,       // 是否已展开答案（查看答案）
   revealedBlanks: {},    // 自由填空单空展开状态
@@ -373,6 +376,7 @@ function renderTabs() {
 
 function resetQuestionUIState() {
   state.selected = null;
+  state.multiSelected = [];
   state.answered = false;
   state.revealed = false;
   state.revealedBlanks = {};
@@ -520,8 +524,19 @@ function render() {
   updateStats();
 }
 
-// ---------- 选择题（通用/匹配/听力）----------
+function normalizeChoiceAnswer(ans) {
+  return String(ans || '').toUpperCase().replace(/[^A-Z]/g, '').split('').filter((v, i, a) => a.indexOf(v) === i).sort().join('');
+}
+
+function isMultiChoice(q) {
+  if (!q || q.passages || q.wordBank) return false;
+  const ans = normalizeChoiceAnswer(getAnswer(q));
+  return q.type === 'multiChoice' || q.kind === '多选题' || q.typeName === '多选题' || ans.length > 1;
+}
+
+// ---------- 选择题（通用/多选/匹配/听力）----------
 function renderChoice(q, content) {
+  const isMulti = isMultiChoice(q);
   let passageHtml = '';
   if (q.passages) {
     const fullText = Object.entries(q.passages).map(([k,v]) => `<b>${k}.</b> ${escapeHtml(v)}`).join('<br><br>');
@@ -534,6 +549,9 @@ function renderChoice(q, content) {
   if (/^第\d+题$/.test(q.stem)) {
     stemHtml = `<b>${q.stem}</b>`;
   }
+  const imagesHtml = (q.images && q.images.length)
+    ? q.images.map(src => `<div class="ff-image"><img src="${escapeHtml(src)}" alt="题目配图"></div>`).join('')
+    : '';
 
   let optionsHtml = '';
   if (q.passages) {
@@ -541,6 +559,16 @@ function renderChoice(q, content) {
     optionsHtml = `<div class="match-options" id="matchOpts">` +
       letters.map(l => `<div class="match-opt" data-l="${l}" onclick="selectMatch('${l}')">${l}</div>`).join('') +
       `</div>`;
+  } else if (isMulti) {
+    optionsHtml = `<div class="options">` +
+      q.options.map(o => {
+        const sel = state.multiSelected.includes(o.letter) ? ' selected' : '';
+        return `
+        <div class="option${sel}" data-l="${o.letter}" onclick="toggleMultiOpt('${o.letter}')">
+          <div class="letter">${o.letter}</div>
+          <div class="opt-text">${escapeHtml(o.text)}</div>
+        </div>`;
+      }).join('') + `</div>`;
   } else {
     optionsHtml = `<div class="options">` +
       q.options.map(o => `
@@ -551,15 +579,23 @@ function renderChoice(q, content) {
   }
 
   const isFav = state.fav[q.id];
-  const edited = isAnswerEdited(q);
+  const submitBtnHtml = (isMulti && !state.answered)
+    ? `<button class="btn-check" id="multiSubmitBtn" onclick="submitMultiOpt()" ${state.multiSelected.length === 0 ? 'disabled' : ''}>✓ 提交答案</button>`
+    : '';
+  const multiHintHtml = (isMulti && !state.answered && !state.revealed)
+    ? `<div class="multi-hint">多选题：可选择多项，选完点击“提交答案”（快捷键 1–${Math.min((q.options || []).length, 6)} 勾选，Enter 提交）</div>`
+    : '';
   content.innerHTML = `
     <div class="card">
       <span class="q-tag">${questionTag(q)}</span>
       ${passageHtml}
       <div class="q-stem">${stemHtml}</div>
+      ${imagesHtml}
+      ${multiHintHtml}
       ${optionsHtml}
       <div class="answer-box" id="answerBox"></div>
       <div class="actions">
+        ${submitBtnHtml}
         <button class="btn-next" onclick="nextQ()">下一题</button>
         <button class="btn-fav" onclick="toggleFav()">${isFav?'★ 收藏中':'☆ 收藏'}</button>
         <button class="btn-reveal" onclick="toggleReveal()">${state.revealed?'隐藏答案':'查看答案'}</button>
@@ -1021,6 +1057,25 @@ function selectOpt(letter) {
   showResult(state.list[state.idx]);
 }
 
+function toggleMultiOpt(letter) {
+  if (state.answered) return;
+  const idx = state.multiSelected.indexOf(letter);
+  if (idx >= 0) state.multiSelected.splice(idx, 1);
+  else state.multiSelected.push(letter);
+  const optEl = document.querySelector(`.option[data-l="${letter}"]`);
+  if (optEl) optEl.classList.toggle('selected', idx < 0);
+  const btn = document.getElementById('multiSubmitBtn');
+  if (btn) btn.disabled = state.multiSelected.length === 0;
+}
+
+function submitMultiOpt() {
+  if (state.answered || state.multiSelected.length === 0) return;
+  state.selected = normalizeChoiceAnswer(state.multiSelected.join(''));
+  state.answered = true;
+  state.revealed = false;
+  render();
+}
+
 function selectMatch(letter) {
   if (state.answered) return;
   state.selected = letter;
@@ -1028,35 +1083,68 @@ function selectMatch(letter) {
   showResult(state.list[state.idx]);
 }
 
+function formatChoiceMeta(q) {
+  return `${q.source ? `<div class="answer-source">📖 出处：${escapeHtml(q.source)}</div>` : ''}${q.answerNote ? `<div class="answer-note">${escapeHtml(q.answerNote)}</div>` : ''}`;
+}
+
 function showResult(q) {
-  const answer = getAnswer(q);
+  const rawAnswer = getAnswer(q);
+  const isMulti = isMultiChoice(q);
+  const answer = isMulti ? normalizeChoiceAnswer(rawAnswer) : rawAnswer;
   const noAnswer = !answer;
-  const correct = noAnswer ? false : state.selected === answer;
+  const selectedNorm = isMulti ? normalizeChoiceAnswer(state.selected) : state.selected;
+  const correct = noAnswer ? false : selectedNorm === answer;
   if (q.passages) {
     document.querySelectorAll('.match-opt').forEach(el => {
       const l = el.dataset.l;
       el.classList.remove('selected');
       if (!noAnswer && l === answer) el.classList.add('correct');
-      else if (l === state.selected) el.classList.add('wrong');
+      else if (l === selectedNorm) el.classList.add('wrong');
+    });
+  } else if (isMulti) {
+    const ansSet = new Set(answer.split(''));
+    const selSet = new Set(selectedNorm.split(''));
+    document.querySelectorAll('.option').forEach(el => {
+      const l = el.dataset.l;
+      el.classList.remove('selected', 'correct', 'wrong', 'missed');
+      if (noAnswer) {
+        if (selSet.has(l)) el.classList.add('selected');
+      } else if (ansSet.has(l) && selSet.has(l)) {
+        el.classList.add('correct');
+      } else if (ansSet.has(l)) {
+        el.classList.add('missed');
+      } else if (selSet.has(l)) {
+        el.classList.add('wrong');
+      }
     });
   } else {
     document.querySelectorAll('.option').forEach(el => {
       const l = el.dataset.l;
       el.classList.remove('selected');
       if (!noAnswer && l === answer) el.classList.add('correct');
-      else if (l === state.selected) el.classList.add('wrong');
+      else if (l === selectedNorm) el.classList.add('wrong');
     });
   }
   const box = document.getElementById('answerBox');
   let detail = '';
   if (noAnswer) {
     detail = '无答案';
+  } else if (isMulti) {
+    const missed = answer.split('').filter(l => !selectedNorm.includes(l));
+    const wrongPicked = selectedNorm.split('').filter(l => !answer.includes(l));
+    detail = `${escapeHtml(answer)}`;
+    if (!correct) {
+      const parts = [`你的选择：${escapeHtml(selectedNorm)}`];
+      if (missed.length) parts.push(`漏选：${missed.join('')}`);
+      if (wrongPicked.length) parts.push(`误选：${wrongPicked.join('')}`);
+      detail += `（${parts.join('，')}）`;
+    }
   } else {
     const ansOpt = (q.options || []).find(o => o.letter === answer);
     if (ansOpt) {
       detail = `${answer}. ${escapeHtml(ansOpt.text)}`;
     } else {
-      detail = answer;
+      detail = escapeHtml(String(answer));
     }
   }
   const edited = isAnswerEdited(q);
@@ -1071,9 +1159,7 @@ function showResult(q) {
     if (correct) { state.right[q.id] = true; delete state.wrong[q.id]; }
     else state.wrong[q.id] = true;
   }
-  if (q.answerNote) {
-    box.innerHTML += `<div class="answer-note">${escapeHtml(q.answerNote)}</div>`;
-  }
+  box.innerHTML += formatChoiceMeta(q);
   saveState();
   updateStats();
 }
@@ -1088,22 +1174,26 @@ function toggleReveal() {
 }
 
 function showRevealed(q) {
-  const answer = getAnswer(q);
+  const rawAnswer = getAnswer(q);
+  const isMulti = isMultiChoice(q);
+  const answer = isMulti ? normalizeChoiceAnswer(rawAnswer) : rawAnswer;
+  const ansSet = new Set(isMulti ? answer.split('') : (answer ? [answer] : []));
   document.querySelectorAll('.option, .match-opt').forEach(el => {
-    el.classList.remove('correct', 'wrong', 'selected');
-    if (answer && el.dataset.l === answer) el.classList.add('correct');
+    el.classList.remove('correct', 'wrong', 'selected', 'missed');
+    if (ansSet.has(el.dataset.l)) el.classList.add('correct');
   });
   const box = document.getElementById('answerBox');
   if (!box) return;
-  const ansOpt = (q.options || []).find(o => o.letter === answer);
   const detail = answer
-    ? (ansOpt ? `${answer}. ${escapeHtml(ansOpt.text)}` : escapeHtml(String(answer)))
+    ? (isMulti
+        ? escapeHtml(answer)
+        : (() => {
+            const ansOpt = (q.options || []).find(o => o.letter === answer);
+            return ansOpt ? `${answer}. ${escapeHtml(ansOpt.text)}` : escapeHtml(String(answer));
+          })())
     : '无答案';
   box.className = 'answer-box show';
-  box.innerHTML = `<span class="label">答案</span> ${detail}`;
-  if (q.answerNote) {
-    box.innerHTML += `<div class="answer-note">${escapeHtml(q.answerNote)}</div>`;
-  }
+  box.innerHTML = `<span class="label">答案</span> ${detail}${formatChoiceMeta(q)}`;
 }
 
 // ---------- 收藏 / 导航 ----------
@@ -1447,13 +1537,15 @@ function openEditAnswer() {
     }
     body.innerHTML = html;
   } else {
-    // 选择题：选正确答案字母
-    const currentAnswer = getAnswer(q);
+    // 选择题（支持单选 / 多选）
+    const isMulti = isMultiChoice(q);
+    const currentAnswer = normalizeChoiceAnswer(getAnswer(q));
+    editSelectedLetter = isMulti ? currentAnswer.split('') : (currentAnswer || null);
     const letters = q.options ? q.options.map(o => o.letter) : [];
-    let html = '<p style="font-size:13px;color:#666;margin-bottom:8px">选择正确答案：</p><div style="display:flex;gap:8px;flex-wrap:wrap">';
+    let html = `<p style="font-size:13px;color:#666;margin-bottom:8px">${isMulti ? '选择正确答案（可多选）：' : '选择正确答案：'}</p><div style="display:flex;gap:8px;flex-wrap:wrap">`;
     for (const l of letters) {
-      const isActive = l === currentAnswer;
-      html += `<div class="edit-answer-opt ${isActive?'active':''}" data-l="${l}" onclick="selectEditAnswer('${l}')"
+      const isActive = isMulti ? editSelectedLetter.includes(l) : (l === editSelectedLetter);
+      html += `<div class="edit-answer-opt ${isActive?'active':''}" data-l="${l}" onclick="selectEditAnswer('${l}', ${isMulti})"
         style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;
         border:2px solid ${isActive?'#4a90d9':'#d0d0d0'};border-radius:50%;cursor:pointer;font-weight:600;
         background:${isActive?'#ebf3fc':'#fff'};color:${isActive?'#4a90d9':'#333'};font-size:14px">${l}</div>`;
@@ -1466,10 +1558,19 @@ function openEditAnswer() {
 
 let editSelectedLetter = null;
 
-function selectEditAnswer(letter) {
-  editSelectedLetter = letter;
+function selectEditAnswer(letter, isMulti) {
+  if (isMulti) {
+    if (!Array.isArray(editSelectedLetter)) editSelectedLetter = [];
+    const idx = editSelectedLetter.indexOf(letter);
+    if (idx >= 0) editSelectedLetter.splice(idx, 1);
+    else editSelectedLetter.push(letter);
+  } else {
+    editSelectedLetter = letter;
+  }
   document.querySelectorAll('.edit-answer-opt').forEach(el => {
-    const isActive = el.dataset.l === letter;
+    const isActive = isMulti
+      ? editSelectedLetter.includes(el.dataset.l)
+      : el.dataset.l === letter;
     el.style.borderColor = isActive ? '#4a90d9' : '#d0d0d0';
     el.style.background = isActive ? '#ebf3fc' : '#fff';
     el.style.color = isActive ? '#4a90d9' : '#333';
@@ -1489,8 +1590,12 @@ function confirmEditAnswer() {
     if (Object.keys(blanks).length > 0) {
       state.editedAnswers[q.id] = blanks;
     }
+  } else if (isMultiChoice(q)) {
+    const ans = Array.isArray(editSelectedLetter) ? normalizeChoiceAnswer(editSelectedLetter.join('')) : '';
+    if (!ans) { alert('请至少选择一个答案'); return; }
+    state.editedAnswers[q.id] = ans;
   } else {
-    const letter = editSelectedLetter;
+    const letter = Array.isArray(editSelectedLetter) ? editSelectedLetter[0] : editSelectedLetter;
     if (!letter) { alert('请选择一个答案'); return; }
     state.editedAnswers[q.id] = letter;
   }
@@ -1499,6 +1604,7 @@ function confirmEditAnswer() {
   document.getElementById('editAnswerOverlay').classList.remove('show');
   // 重新渲染当前题
   state.selected = null;
+  state.multiSelected = [];
   state.answered = false;
   render();
 }
@@ -1511,6 +1617,7 @@ function resetEditAnswer() {
   }
   document.getElementById('editAnswerOverlay').classList.remove('show');
   state.selected = null;
+  state.multiSelected = [];
   state.answered = false;
   render();
 }
@@ -1578,13 +1685,22 @@ document.addEventListener('keydown', (e) => {
     }
     return;
   }
-  // 数字键 1-4 选择选项（选择题）
-  if (['1','2','3','4'].includes(e.key) && !state.answered && !q.wordBank && q.type !== 'freefill' && q.type !== 'essay') {
+  // Enter 提交多选题
+  if (e.key === 'Enter' && !state.answered && isMultiChoice(q) && state.multiSelected.length > 0) {
+    if (!['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)) {
+      submitMultiOpt();
+      e.preventDefault();
+    }
+    return;
+  }
+  // 数字键 1-6 选择选项（单选 1-4，多选 1-6）
+  if (/^[1-6]$/.test(e.key) && !state.answered && !q.wordBank && q.type !== 'freefill' && q.type !== 'essay') {
     const letters = q.options ? q.options.map(o => o.letter) : [];
     const idx = parseInt(e.key) - 1;
     if (idx < letters.length) {
       if (q.passages) selectMatch(letters[idx]);
-      else selectOpt(letters[idx]);
+      else if (isMultiChoice(q)) toggleMultiOpt(letters[idx]);
+      else if (idx < 4) selectOpt(letters[idx]);
       e.preventDefault();
     }
     return;

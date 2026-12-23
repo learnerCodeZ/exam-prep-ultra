@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 318" width="570" height="318" role="img" aria-label="图 1 和图 2：全加器端口">
+  <title>图 1 和图 2：全加器端口</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#151515"/></marker>
+  </defs>
+  <rect width="570" height="318" fill="white"/>
+  <g fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="112" cy="145" r="44"/><circle cx="406" cy="145" r="44"/>
+    <path d="M112 43V101" marker-end="url(#arrow)"/>
+    <path d="M174 55L142 113" marker-end="url(#arrow)"/>
+    <path d="M220 145H156" marker-end="url(#arrow)"/>
+    <path d="M112 189V248" marker-end="url(#arrow)"/>
+    <path d="M82 177L42 233" marker-end="url(#arrow)"/>
+    <path d="M406 43V101" marker-end="url(#arrow)"/>
+    <path d="M468 55L436 113" marker-end="url(#arrow)"/>
+    <path d="M510 145L474 203 447 162" marker-end="url(#arrow)"/>
+    <path d="M406 189V248" marker-end="url(#arrow)"/>
+    <path d="M376 177L343 224 312 182" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#151515" font-family="sans-serif" font-size="22" text-anchor="middle" dominant-baseline="central">
+    <text x="112" y="25">A</text>
+    <text x="186" y="44">B</text>
+    <text x="235" y="145">C</text>
+    <text x="112" y="263">D</text>
+    <text x="37" y="249">E</text>
+    <text x="112" y="145">FA</text>
+    <text x="112" y="295">图 1</text>
+    <text x="406" y="25">A</text>
+    <text x="480" y="44">B</text>
+    <text x="526" y="145">C</text>
+    <text x="406" y="263">D</text>
+    <text x="340" y="246">E</text>
+    <text x="406" y="145">FA</text>
+    <text x="406" y="295">图 2</text>
+  </g>
+</svg>

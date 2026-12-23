@@ -1,0 +1,4350 @@
+{
+  "id": "iot-comm",
+  "name": "物联网通信技术",
+  "questions": [
+    {
+      "id": "iot_hw_ch1_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 1,
+      "stem": "下列应用中不属于物联网应用的是()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "智能交通"
+        },
+        {
+          "letter": "B",
+          "text": "智能电网"
+        },
+        {
+          "letter": "C",
+          "text": "视频会议"
+        },
+        {
+          "letter": "D",
+          "text": "物流追踪"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第1章第1题"
+    },
+    {
+      "id": "iot_hw_ch1_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 2,
+      "stem": "Wi-Fi 通信的最高带宽为()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5MB"
+        },
+        {
+          "letter": "B",
+          "text": "2MB"
+        },
+        {
+          "letter": "C",
+          "text": "20MB"
+        },
+        {
+          "letter": "D",
+          "text": "11MB"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第1章第2题",
+      "answerNote": "照片确认平台标答 D、选项为“11MB”；版本与单位疑点仍存在。802.11b 的最高数据率为 11 Mbps，不能泛化为所有 Wi-Fi。"
+    },
+    {
+      "id": "iot_hw_ch1_sc_3",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 3,
+      "stem": "物联网控制层内的终端接入网络的首选为 ()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "有线通信方式"
+        },
+        {
+          "letter": "B",
+          "text": "无线通信方式"
+        },
+        {
+          "letter": "C",
+          "text": "光纤通信"
+        },
+        {
+          "letter": "D",
+          "text": "计算机通信"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第1章第3题"
+    },
+    {
+      "id": "iot_hw_ch1_sc_4",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 4,
+      "stem": "物联网中的异构网络融合中,不包括的融合方式为().",
+      "options": [
+        {
+          "letter": "A",
+          "text": "业务融合"
+        },
+        {
+          "letter": "B",
+          "text": "网络融合 B."
+        },
+        {
+          "letter": "C",
+          "text": "传输介质融合"
+        },
+        {
+          "letter": "D",
+          "text": "终端融合"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第1章第4题",
+      "answerNote": "照片 B 项末尾原有多余“B.”，按图保留。"
+    },
+    {
+      "id": "iot_hw_ch1_sc_5",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 5,
+      "stem": "UWB技术的带宽频率是 ()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "7.5GHz"
+        },
+        {
+          "letter": "B",
+          "text": "2.5GHz"
+        },
+        {
+          "letter": "C",
+          "text": "11GHz"
+        },
+        {
+          "letter": "D",
+          "text": "20GHz"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第1章第5题",
+      "answerNote": "照片确认“带宽频率”及标答 A；该术语仍需区分频段范围、带宽与中心频率。"
+    },
+    {
+      "id": "iot_hw_ch1_sc_6",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 6,
+      "stem": "属于应用层通信技术的是().",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ZigBee 技术"
+        },
+        {
+          "letter": "B",
+          "text": "虚拟现实"
+        },
+        {
+          "letter": "C",
+          "text": "蓝牙技术"
+        },
+        {
+          "letter": "D",
+          "text": "RFID"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第1章第6题",
+      "answerNote": "照片确认标答 B；虚拟现实属于应用方向，直接称“通信技术”不严谨。"
+    },
+    {
+      "id": "iot_hw_ch1_sc_7",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 7,
+      "stem": "属于网络传输层通信技术的是().",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ZigBee 技术"
+        },
+        {
+          "letter": "B",
+          "text": "4G网络"
+        },
+        {
+          "letter": "C",
+          "text": "蓝牙技术"
+        },
+        {
+          "letter": "D",
+          "text": "IrDA 红外连接技术"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第1章第7题"
+    },
+    {
+      "id": "iot_hw_ch1_sc_8",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 8,
+      "stem": "属于感知控制层通信技术的是()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ZigBee 技术"
+        },
+        {
+          "letter": "B",
+          "text": "3G网络 A"
+        },
+        {
+          "letter": "C",
+          "text": "4G网络"
+        },
+        {
+          "letter": "D",
+          "text": "局域网"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第1章第8题",
+      "answerNote": "照片 B 项末尾原有多余“A”，按图保留。"
+    },
+    {
+      "id": "iot_hw_ch1_sc_9",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 9,
+      "stem": "物联网的核心是()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "应用"
+        },
+        {
+          "letter": "B",
+          "text": "产业"
+        },
+        {
+          "letter": "C",
+          "text": "技术"
+        },
+        {
+          "letter": "D",
+          "text": "标准"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第1章第9题"
+    },
+    {
+      "id": "iot_hw_ch1_sc_10",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第1章",
+      "number": 10,
+      "stem": "三层结构类型的物联网不包括()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "感知控制层"
+        },
+        {
+          "letter": "B",
+          "text": "网络传输层"
+        },
+        {
+          "letter": "C",
+          "text": "应用层"
+        },
+        {
+          "letter": "D",
+          "text": "会话层"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第1章第10题"
+    },
+    {
+      "id": "iot_hw_ch1_fb_11",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 11,
+      "passage": "支撑异构网络的通信技术,应在以下几方面进行网络融合:{{1}}、终端融合、网络融合。",
+      "blanks": {
+        "1": "业务融合"
+      },
+      "source": "01-章节作业题库 · 第1章第11题"
+    },
+    {
+      "id": "iot_hw_ch1_fb_12",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 12,
+      "passage": "发展广泛地支持{{1}}和大数据技术的物联网通信技术,解决了因物联网规模扩大而对通信速度、带宽等需求增加的问题。\n二、单项选择题",
+      "blanks": {
+        "1": "云计算"
+      },
+      "source": "01-章节作业题库 · 第1章第12题",
+      "answerNote": "照片题干下还有“二、单项选择题”字样，原样保留，不据此改变本题的填空题类型。"
+    },
+    {
+      "id": "iot_hw_ch1_fb_13",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 13,
+      "passage": "在区域内,无线传输电波的频段是不能重叠的,如重叠则会形成电磁波干扰,从而影响通信质量,{{1}}则可以通过重叠的频段来传输信息。",
+      "blanks": {
+        "1": "扩频技术"
+      },
+      "source": "01-章节作业题库 · 第1章第13题",
+      "answerNote": "照片与当前题干一致；“频段不能重叠”过于绝对，扩频也不等于无干扰。"
+    },
+    {
+      "id": "iot_hw_ch1_fb_14",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 14,
+      "passage": "可寻址远程传感器高速通道的开放通信协议(HART),是一种用于现场智能仪表和{{1}}之间的通信协议。",
+      "blanks": {
+        "1": "控制室设备"
+      },
+      "source": "01-章节作业题库 · 第1章第14题"
+    },
+    {
+      "id": "iot_hw_ch1_fb_15",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 15,
+      "passage": "物联网由三个层次构成,即信息知层、{{1}}和应用层。",
+      "blanks": {
+        "1": "网络层"
+      },
+      "source": "01-章节作业题库 · 第1章第15题",
+      "accept": {
+        "1": [
+          "网络传输层"
+        ]
+      },
+      "answerNote": "照片题干写作“信息知层”，按图保留；常见术语为“感知层”，不要把照片错字当成知识点。"
+    },
+    {
+      "id": "iot_hw_ch1_fb_16",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 16,
+      "passage": "物联网通信系统主要包括感知控制层通信和核心承载网通信两方面,其中传感器网采用的通信技术主要是{{1}}",
+      "blanks": {
+        "1": "短距离通信技术"
+      },
+      "source": "01-章节作业题库 · 第1章第16题"
+    },
+    {
+      "id": "iot_hw_ch1_fb_17",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 17,
+      "passage": "RFID技术是一种非接触式的自动识别技术,它通过{{1}}自动识别目标对象并获取相关数据。",
+      "blanks": {
+        "1": "射频信号"
+      },
+      "source": "01-章节作业题库 · 第1章第17题"
+    },
+    {
+      "id": "iot_hw_ch1_fb_18",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第1章",
+      "number": 18,
+      "passage": "ZigBee 技术采用 DSSS技术调制发射,用于多个{{1}}组成网状网络,是一种短距离、低速率、低功耗的无线网络传输技术。",
+      "blanks": {
+        "1": "无线传感器"
+      },
+      "source": "01-章节作业题库 · 第1章第18题",
+      "answerNote": "照片确认 DSSS“调制发射”的表述；DSSS 是直接序列扩频，技术解释应与具体调制方式区分。"
+    },
+    {
+      "id": "iot_hw_ch2_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第2章",
+      "number": 1,
+      "passage": "{{1}}是为了满足用户决策的需要而经过加工处理的数据。",
+      "blanks": {
+        "1": "信息"
+      },
+      "source": "01-章节作业题库 · 第2章第1题"
+    },
+    {
+      "id": "iot_hw_ch2_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第2章",
+      "number": 2,
+      "passage": "从电磁学的角度讲,干扰信号传输的能量场称为{{1}}。",
+      "blanks": {
+        "1": "噪声"
+      },
+      "source": "01-章节作业题库 · 第2章第2题",
+      "answerNote": "照片确认标答“噪声”；“干扰信号传输的能量场”是课程原题口径，不作为严谨通用定义。"
+    },
+    {
+      "id": "iot_hw_ch2_fb_3",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第2章",
+      "number": 3,
+      "passage": "{{1}}信号代表消息的信号参量取值连续。",
+      "blanks": {
+        "1": "模拟"
+      },
+      "source": "01-章节作业题库 · 第2章第3题"
+    },
+    {
+      "id": "iot_hw_ch2_fb_4",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第2章",
+      "number": 4,
+      "passage": "调制是指把信号转换成适合在信道中传输的形式的一种过程。广义调制分为{{1}}调制和{{2}}调制.",
+      "blanks": {
+        "1": "基带",
+        "2": "频带"
+      },
+      "source": "01-章节作业题库 · 第2章第4题",
+      "accept": {
+        "2": [
+          "载波",
+          "带通"
+        ]
+      }
+    },
+    {
+      "id": "iot_hw_ch2_fb_5",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第2章",
+      "number": 5,
+      "passage": "将代表信息的数字信号码元序列以成组的方式在两条或两条以上的信道上同时传输的方式称为{{1}}传输",
+      "blanks": {
+        "1": "并行"
+      },
+      "source": "01-章节作业题库 · 第2章第5题"
+    },
+    {
+      "id": "iot_hw_ch2_sc_6",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第2章",
+      "number": 6,
+      "stem": "()代表消息的信号参量取值连续。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "数字信号"
+        },
+        {
+          "letter": "B",
+          "text": "调制信号"
+        },
+        {
+          "letter": "C",
+          "text": "模拟信号"
+        },
+        {
+          "letter": "D",
+          "text": "解调信号"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第2章第6题"
+    },
+    {
+      "id": "iot_hw_ch2_sc_7",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第2章",
+      "number": 7,
+      "stem": "()是采用频谱搬移的办法使不同信号分别占据不同的频带进行传输的。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "频分复用"
+        },
+        {
+          "letter": "B",
+          "text": "时分复用"
+        },
+        {
+          "letter": "C",
+          "text": "码分复用"
+        },
+        {
+          "letter": "D",
+          "text": "波分复用"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第2章第7题"
+    },
+    {
+      "id": "iot_hw_ch2_sc_8",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第2章",
+      "number": 8,
+      "stem": "将代表信息的数字信号码元序列以成组的方式在两条或两条以上的并行信道上同时传输的方式称为()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "串行传输"
+        },
+        {
+          "letter": "B",
+          "text": "同步传输"
+        },
+        {
+          "letter": "C",
+          "text": "并行传输"
+        },
+        {
+          "letter": "D",
+          "text": "异步传输"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第2章第8题"
+    },
+    {
+      "id": "iot_hw_ch2_sc_9",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第2章",
+      "number": 9,
+      "stem": "将数字信号码元序列一个码元接一个码元地在一条信道上传输的方式称为()",
+      "options": [
+        {
+          "letter": "A",
+          "text": "串行传输"
+        },
+        {
+          "letter": "B",
+          "text": "同步传输"
+        },
+        {
+          "letter": "C",
+          "text": "并行传输"
+        },
+        {
+          "letter": "D",
+          "text": "异步传输"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第2章第9题"
+    },
+    {
+      "id": "iot_hw_ch2_sc_10",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第2章",
+      "number": 10,
+      "stem": "() 通信是指通信双方都能收发消息,但不能同时收发的工作方式。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "随机"
+        },
+        {
+          "letter": "B",
+          "text": "单工"
+        },
+        {
+          "letter": "C",
+          "text": "全双工"
+        },
+        {
+          "letter": "D",
+          "text": "半双工"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第2章第10题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 1,
+      "passage": "节点的网络深度是指从节点到根节点协调器的{{1}}",
+      "blanks": {
+        "1": "最短跳数"
+      },
+      "source": "01-章节作业题库 · 第3章第1题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 2,
+      "passage": "节点的{{1}}标识节点在网络拓扑图中的层次位置。",
+      "blanks": {
+        "1": "网络深度"
+      },
+      "source": "01-章节作业题库 · 第3章第2题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_3",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 3,
+      "passage": "ZigBee技术的安全性高,其加密技术采用了{{1}}算法。",
+      "blanks": {
+        "1": "AES-128"
+      },
+      "source": "01-章节作业题库 · 第3章第3题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_4",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 4,
+      "passage": "ZigBee协议栈共包括四个层次,分别为{{1}}、{{2}}、{{3}}和应用层,5.ZigBee协议栈的物理层和{{4}}由IEEE802.15.4标准定义。",
+      "blanks": {
+        "1": "物理层",
+        "2": "数据链路层",
+        "3": "网络层",
+        "4": "数据链路层"
+      },
+      "source": "01-章节作业题库 · 第3章第4题",
+      "answerNote": "照片把“5.ZigBee协议栈的物理层……”连在本题内，四个空的标答依次为物理层、数据链路层、网络层、数据链路层；其中第4空先前误录为“应用层”，已按图校正。"
+    },
+    {
+      "id": "iot_hw_ch3_fb_5",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 5,
+      "passage": "ZigBee协议栈的网络层和应用层标准由{{1}}制定。",
+      "blanks": {
+        "1": "ZigBee联盟"
+      },
+      "source": "01-章节作业题库 · 第3章第5题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_6",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 6,
+      "passage": "ZigBee协议栈的每个协议层都有一个{{1}}和管理实体。",
+      "blanks": {
+        "1": "数据实体"
+      },
+      "source": "01-章节作业题库 · 第3章第6题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_7",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 7,
+      "passage": "ZigBee 使用的三个频段共定义了{{1}}个物理信道。",
+      "blanks": {
+        "1": "27"
+      },
+      "source": "01-章节作业题库 · 第3章第7题",
+      "answerNote": "照片确认 27；这是题库传统三频段统计口径，不泛化到所有 IEEE 802.15.4 版本。"
+    },
+    {
+      "id": "iot_hw_ch3_fb_8",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 8,
+      "passage": "当协调器建立一个新的网络后,首先将自己的16位网络地址初始化为{{1}},网络深度初始化为{{2}}。",
+      "blanks": {
+        "1": "0",
+        "2": "0"
+      },
+      "source": "01-章节作业题库 · 第3章第8题",
+      "accept": {
+        "1": [
+          "0x0000",
+          "0x0"
+        ]
+      },
+      "answerNote": "照片第二空实际是“网络深度”，不是“网关设备”。两个标答均为 0。截图把第一空回答 0x0000 判错，但它与十进制 0 数值相等，属于答案字符串匹配现象，不能理解为协调器地址不能写 0x0000。"
+    },
+    {
+      "id": "iot_hw_ch3_fb_9",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 9,
+      "passage": "当一个路由器节点的Cskip(d)为{{1}}时,它就不再具备为子节点分配地址的能力。",
+      "blanks": {
+        "1": "0"
+      },
+      "source": "01-章节作业题库 · 第3章第9题",
+      "answerNote": "照片参数为 Cskip(d)，不是 Clone；原先基于 Clone 的缺字疑点撤销。该题涉及相应树型地址分配机制。"
+    },
+    {
+      "id": "iot_hw_ch3_fb_10",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 10,
+      "passage": "ZigBee协议为了实现层与层之间的关联,采用了称为{{1}}的操作。",
+      "blanks": {
+        "1": "服务原语"
+      },
+      "source": "01-章节作业题库 · 第3章第10题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_11",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 11,
+      "passage": "RFD通常只能用作ZigBee网络中的{{1}}设备。",
+      "blanks": {
+        "1": "终端"
+      },
+      "source": "01-章节作业题库 · 第3章第11题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_12",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 12,
+      "passage": "ZigBee 网络中包括两种无线设备:{{1}}和精简功能设备。",
+      "blanks": {
+        "1": "全功能设备"
+      },
+      "source": "01-章节作业题库 · 第3章第12题"
+    },
+    {
+      "id": "iot_hw_ch3_fb_13",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第3章",
+      "number": 13,
+      "passage": "ZigBee网络中有三种类型的节点点,分别是{{1}}节点,{{2}}节点和终端节点\nZigBee网络中16位网络地址是 在节点加入网络时由{{3}}动态分配,仅用于路由机制和网络中的数据传输。",
+      "blanks": {
+        "1": "协调器",
+        "2": "路由器",
+        "3": "父分点"
+      },
+      "source": "01-章节作业题库 · 第3章第13题",
+      "accept": {
+        "2": [
+          "路由",
+          "路由器/路由"
+        ],
+        "3": [
+          "父节点"
+        ]
+      },
+      "answerNote": "照片第3空绿色标答确实写作“父分点”，按图保留，不静默改字；从上下文看疑为“父节点”的错字。平台还把第2空回答“路由器”判错，却在绿色答案列出“路由器/路由”，存在判分显示不一致。原题没有 PAN ID=0x0000 的表述，旧备注撤销。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_14",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 14,
+      "stem": "下面不是ZigBee 技术的优点。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "近距离"
+        },
+        {
+          "letter": "B",
+          "text": "高功耗"
+        },
+        {
+          "letter": "C",
+          "text": "低复杂度"
+        },
+        {
+          "letter": "D",
+          "text": "低数据速率"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第3章第14题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_15",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 15,
+      "stem": "作为 ZigBee技术的物理层和媒体访问控制子层的标准协议是",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IEEE 802.15.4"
+        },
+        {
+          "letter": "B",
+          "text": "IEEE 802.11b"
+        },
+        {
+          "letter": "C",
+          "text": "IEEE 802.1la"
+        },
+        {
+          "letter": "D",
+          "text": "IEEE 802.12"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第3章第15题",
+      "answerNote": "照片 B、C、D 连排，此处只按可见字母标签分行；C 的标准号字形记为“802.1la”，保留图中文字，不凭常见标准号改写。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_16",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 16,
+      "stem": "ZigBee 网络典型的休眠激活的时延是\nms.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第3章第16题",
+      "answerNote": "照片实际问休眠激活时延，单位 ms，标答 D=15；旧“传输距离、缺少单位”疑点撤销。15 ms 是该题库口径，不作为所有设备的固定实测值。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_17",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 17,
+      "stem": "ZigBee适应的应用场合为",
+      "options": [
+        {
+          "letter": "A",
+          "text": "个人健康监护"
+        },
+        {
+          "letter": "B",
+          "text": "玩具和游戏"
+        },
+        {
+          "letter": "C",
+          "text": "家庭自动化"
+        },
+        {
+          "letter": "D",
+          "text": "上述全部"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第3章第17题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_18",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 18,
+      "stem": "ZigBee无线网络技术用于无线连接。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "近距离"
+        },
+        {
+          "letter": "B",
+          "text": "远距离"
+        },
+        {
+          "letter": "C",
+          "text": "任意距离"
+        },
+        {
+          "letter": "D",
+          "text": "中远距离"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第3章第18题",
+      "answerNote": "照片实际为“用于无线连接”，不是“属于无线局域网”；原题未显示填答括号，不自行补造。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_19",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 19,
+      "stem": "根据IEEE802.15.4标准协议,ZigBee的工作频段分为。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "868MHz、918MHz、2.3GHz"
+        },
+        {
+          "letter": "B",
+          "text": "848MHz、915MHz、2.4GHz"
+        },
+        {
+          "letter": "C",
+          "text": "868MHz、915MHz、2.4GHz"
+        },
+        {
+          "letter": "D",
+          "text": "868MHz、960MHz、2.4GHz"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第3章第19题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_20",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 20,
+      "stem": "ZigBee 使用了3个频段,其中2450MHz定义了 个频道。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第3章第20题",
+      "answerNote": "照片实际问 2450MHz 频段的频道数量，平台标答 C=16；旧题干语序混乱的疑点撤销。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_21",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 21,
+      "stem": "中国使用的 ZigBee 工作的频段是。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "848MHz"
+        },
+        {
+          "letter": "B",
+          "text": "915MHz"
+        },
+        {
+          "letter": "C",
+          "text": "2.4GHz"
+        },
+        {
+          "letter": "D",
+          "text": "868/915MHz"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第3章第21题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_22",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 22,
+      "stem": "在2.4GHz的物理层的数据传输速率为。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "250kb/s"
+        },
+        {
+          "letter": "B",
+          "text": "40kb/s"
+        },
+        {
+          "letter": "C",
+          "text": "20kb/s"
+        },
+        {
+          "letter": "D",
+          "text": "140kb/s"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第3章第22题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_23",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 23,
+      "stem": "家居系统中负责监控信息和采集数据的是节点。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "终端"
+        },
+        {
+          "letter": "B",
+          "text": "路由"
+        },
+        {
+          "letter": "C",
+          "text": "协调器"
+        },
+        {
+          "letter": "D",
+          "text": "家庭网关"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第3章第23题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_24",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 24,
+      "stem": "在 ZigBee技术的体系结构中,具有信标管理、信道接入、时隙管理、发送确认帧、发送连接及断开连接请求的特征是层。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "物理层"
+        },
+        {
+          "letter": "B",
+          "text": "网络/安全层"
+        },
+        {
+          "letter": "C",
+          "text": "MAC层"
+        },
+        {
+          "letter": "D",
+          "text": "应用框架层"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第3章第24题",
+      "answerNote": "照片平台标答仍为 B=网络/安全层；但信标管理、信道接入、时隙管理、确认帧及关联/解关联等描述对应 MAC 层，技术上支持 C。保留平台 B，与技术核验结论分开，参见文末 Microchip 资料。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_25",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 25,
+      "stem": "ZigBee物理层通过射频固件和射频硬件提供一个从到物理层的无线信道接口。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "网络层"
+        },
+        {
+          "letter": "B",
+          "text": "数据链路层"
+        },
+        {
+          "letter": "C",
+          "text": "MAC层"
+        },
+        {
+          "letter": "D",
+          "text": "传输层"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第3章第25题",
+      "answerNote": "照片确实写“提供一个从到物理层的无线信道接口”，按图保留；原先出现的“APU”和省略号不在照片中，已撤销。按语义应询问 MAC 层与物理层之间的接口，照片标答 C。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_26",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 26,
+      "stem": "新节点加入网络后,其短地址由分配。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "自己获取"
+        },
+        {
+          "letter": "B",
+          "text": "协调器节点"
+        },
+        {
+          "letter": "C",
+          "text": "路由器节点"
+        },
+        {
+          "letter": "D",
+          "text": "父节点"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第3章第26题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_27",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 27,
+      "stem": "request原语是。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "确认原语"
+        },
+        {
+          "letter": "B",
+          "text": "指示原语"
+        },
+        {
+          "letter": "C",
+          "text": "响应原语"
+        },
+        {
+          "letter": "D",
+          "text": "请求原语"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第3章第27题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_28",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 28,
+      "stem": "indication原语是。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "确认原语"
+        },
+        {
+          "letter": "B",
+          "text": "指示原语"
+        },
+        {
+          "letter": "C",
+          "text": "响应原语"
+        },
+        {
+          "letter": "D",
+          "text": "请求原语"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第3章第28题"
+    },
+    {
+      "id": "iot_hw_ch3_sc_29",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 29,
+      "stem": "PAN标识符值为0xffff,代表的是",
+      "options": [
+        {
+          "letter": "A",
+          "text": "以广播传输方式"
+        },
+        {
+          "letter": "B",
+          "text": "短的广播地址"
+        },
+        {
+          "letter": "C",
+          "text": "长的广播地址"
+        },
+        {
+          "letter": "D",
+          "text": "以上都不对"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第3章第29题",
+      "answerNote": "照片问 PAN 标识符 0xffff 的含义，原先“区分不同PAN网络”的题干与选项均不符，已整题更换为照片内容。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_30",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 30,
+      "stem": "ZigBee中每个协调器节点最多可连接个节点。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "255"
+        },
+        {
+          "letter": "B",
+          "text": "258"
+        },
+        {
+          "letter": "C",
+          "text": "254"
+        },
+        {
+          "letter": "D",
+          "text": "126"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第3章第30题",
+      "answerNote": "照片选项为 255、258、254、126，平台标答 A；最多子节点数仍需结合协议版本、地址分配方式及栈配置理解。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_31",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 31,
+      "stem": "一个ZigBee网络最多可容纳个节点。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1024"
+        },
+        {
+          "letter": "B",
+          "text": "258"
+        },
+        {
+          "letter": "C",
+          "text": "65535"
+        },
+        {
+          "letter": "D",
+          "text": "526"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第3章第31题",
+      "answerNote": "照片 C 项为 65535，不是65000；B=258、D=526。平台标答 C 原样保留，地址空间和实际网络容量不能等同。"
+    },
+    {
+      "id": "iot_hw_ch3_sc_32",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第3章",
+      "number": 32,
+      "stem": "ZigBee不支持的网络拓扑结构是。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "星状"
+        },
+        {
+          "letter": "B",
+          "text": "树状"
+        },
+        {
+          "letter": "C",
+          "text": "环状"
+        },
+        {
+          "letter": "D",
+          "text": "网状"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第3章第32题",
+      "answerNote": "照片 C 项为“环状”，不是“链状”，已按图校正。"
+    },
+    {
+      "id": "iot_hw_ch4_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第4章",
+      "number": 1,
+      "stem": "1998年5月,5家著名厂商在联合开展短程无线通信技术的标准化活动时提出了蓝牙技术,()公司没有参与其中。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "爱立信"
+        },
+        {
+          "letter": "B",
+          "text": "诺基亚"
+        },
+        {
+          "letter": "C",
+          "text": "东芝"
+        },
+        {
+          "letter": "D",
+          "text": "联想"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第4章第1题"
+    },
+    {
+      "id": "iot_hw_ch4_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第4章",
+      "number": 2,
+      "stem": "蓝牙无线技术是在两个设备间进行无线短距离通信的最简单、最便捷的方法。\n()不是蓝牙的技术优势。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "全球可用"
+        },
+        {
+          "letter": "B",
+          "text": "易于使用"
+        },
+        {
+          "letter": "C",
+          "text": "自组织和自愈功能"
+        },
+        {
+          "letter": "D",
+          "text": "通用规格"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第4章第2题",
+      "answerNote": "照片确认标答 C；需区分经典蓝牙、BLE 与 Bluetooth Mesh 的技术范围。"
+    },
+    {
+      "id": "iot_hw_ch4_sc_3",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第4章",
+      "number": 3,
+      "stem": "蓝牙由几大关键技术支持,()应排除在外。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IEEE 802.11b局域网协议"
+        },
+        {
+          "letter": "B",
+          "text": "调制方式"
+        },
+        {
+          "letter": "C",
+          "text": "跳频技术"
+        },
+        {
+          "letter": "D",
+          "text": "网络拓扑结构"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第4章第3题",
+      "answerNote": "本章正文以完整照片926为准：C=跳频技术、D=网络拓扑结构、标答A。截断照片925同题却显示C=智能应用终端、D=家庭内部的通信协议、标答B，且随后跳至第5题；两图有实质冲突，不能同时当成同一题的唯一版本。异版原图保留在来源表，不覆盖完整版本。"
+    },
+    {
+      "id": "iot_hw_ch4_sc_4",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第4章",
+      "number": 4,
+      "stem": "组成一个家庭网络一般由三部分组成,()是多余的。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "智能家庭网关"
+        },
+        {
+          "letter": "B",
+          "text": "后台维护系统"
+        },
+        {
+          "letter": "C",
+          "text": "智能应用终端"
+        },
+        {
+          "letter": "D",
+          "text": "家庭内部的通信协议"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第4章第4题"
+    },
+    {
+      "id": "iot_hw_ch4_sc_5",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第4章",
+      "number": 5,
+      "stem": "蓝牙技术工作在()频段。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.4GHz"
+        },
+        {
+          "letter": "B",
+          "text": "5.0GHz"
+        },
+        {
+          "letter": "C",
+          "text": "900MHz"
+        },
+        {
+          "letter": "D",
+          "text": "100GHz"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第4章第5题"
+    },
+    {
+      "id": "iot_hw_ch4_fb_6",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第4章",
+      "number": 6,
+      "passage": "在蓝牙微微网中,一台主设备最多连接{{1}}台从设备",
+      "blanks": {
+        "1": "7"
+      },
+      "source": "01-章节作业题库 · 第4章第6题",
+      "answerNote": "照片确认标答 7；这是经典蓝牙微微网活动从设备的传统口径，不能套用为 BLE 5 通用连接上限。"
+    },
+    {
+      "id": "iot_hw_ch4_fb_7",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第4章",
+      "number": 7,
+      "passage": "蓝牙使用{{1}}技术,将传输的数据分割成数据包,通过79个指定的蓝牙频道分别传输数据包。",
+      "blanks": {
+        "1": "跳频"
+      },
+      "source": "01-章节作业题库 · 第4章第7题",
+      "answerNote": "照片确认 79 信道和标答“跳频”；79 对应经典蓝牙，BLE 使用40个射频信道。"
+    },
+    {
+      "id": "iot_hw_ch5_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第5章",
+      "number": 1,
+      "passage": "Wi-Fi是一种可以将各种终端设备以{{1}}方式互相连接的技术。",
+      "blanks": {
+        "1": "无线"
+      },
+      "source": "01-章节作业题库 · 第5章第1题"
+    },
+    {
+      "id": "iot_hw_ch5_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第5章",
+      "number": 2,
+      "passage": "{{1}}是无线AP的基本工作模式。",
+      "blanks": {
+        "1": "接入点模式"
+      },
+      "source": "01-章节作业题库 · 第5章第2题"
+    },
+    {
+      "id": "iot_hw_ch5_fb_3",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第5章",
+      "number": 3,
+      "passage": "在 Ad-Hoc 模式下,WLAN设备具有{{1}}的通信关系,每个设备既是数据交互内终端也作为数据传输的路由,不需要AP的支持。",
+      "blanks": {
+        "1": "平等"
+      },
+      "source": "01-章节作业题库 · 第5章第3题",
+      "answerNote": "照片实际含“数据交互内终端”，原样保留。“每个设备都作为路由”仍需区分一般 Ad-Hoc 与具备多跳路由的移动自组网。"
+    },
+    {
+      "id": "iot_hw_ch5_fb_4",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第5章",
+      "number": 4,
+      "passage": "{{1}}是一种特殊场合下的能够临时快速自动组网的移动通信技术。",
+      "blanks": {
+        "1": "Ad Hoc"
+      },
+      "source": "01-章节作业题库 · 第5章第4题",
+      "accept": {
+        "1": [
+          "Ad-Hoc",
+          "AdHoc"
+        ]
+      }
+    },
+    {
+      "id": "iot_hw_ch5_fb_5",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第5章",
+      "number": 5,
+      "passage": "{{1}}本身内置无线AP的功能。",
+      "blanks": {
+        "1": "无线路由器"
+      },
+      "source": "01-章节作业题库 · 第5章第5题"
+    },
+    {
+      "id": "iot_hw_ch5_sc_6",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 6,
+      "stem": "无线联网技术相对于有线局域网的优势有()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "可移动性"
+        },
+        {
+          "letter": "B",
+          "text": "架设成本高"
+        },
+        {
+          "letter": "C",
+          "text": "覆盖范围小"
+        },
+        {
+          "letter": "D",
+          "text": "传输速度快"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第5章第6题"
+    },
+    {
+      "id": "iot_hw_ch5_sc_7",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 7,
+      "stem": "以下协议中,不在 2.4GHz频段工作的无线协议是()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IEEE 802.11"
+        },
+        {
+          "letter": "B",
+          "text": "IEEE 802.1la"
+        },
+        {
+          "letter": "C",
+          "text": "IEEE 802.11b"
+        },
+        {
+          "letter": "D",
+          "text": "IEEE 802.1lg"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第5章第7题",
+      "answerNote": "照片部分标准号含“1/l”形近字，按图记为802.1la、802.1lg；课程对应的常见标准号通常写802.11a、802.11g，不在题干中静默替换。"
+    },
+    {
+      "id": "iot_hw_ch5_sc_8",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 8,
+      "stem": "IEEE 802.11 标准在OSI模型中的()提供进程间的逻辑通信。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "数据链路层"
+        },
+        {
+          "letter": "B",
+          "text": "网络层"
+        },
+        {
+          "letter": "C",
+          "text": "传输层"
+        },
+        {
+          "letter": "D",
+          "text": "应用层"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第5章第8题",
+      "answerNote": "照片平台标答 A，确有“进程间的逻辑通信”表述；它通常对应传输层，而802.11主要涉及PHY/MAC，疑点仍保留。"
+    },
+    {
+      "id": "iot_hw_ch5_sc_9",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 9,
+      "stem": "IEEE 802.11定义了3种帧类型,不包括()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "数据帧"
+        },
+        {
+          "letter": "B",
+          "text": "控制帧"
+        },
+        {
+          "letter": "C",
+          "text": "管理帧"
+        },
+        {
+          "letter": "D",
+          "text": "码片速率帧"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第5章第9题"
+    },
+    {
+      "id": "iot_hw_ch5_sc_10",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 10,
+      "stem": "IEEE 802.11 物理层不包括()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "管理层"
+        },
+        {
+          "letter": "B",
+          "text": "逻辑链路控制层"
+        },
+        {
+          "letter": "C",
+          "text": "会聚协议层"
+        },
+        {
+          "letter": "D",
+          "text": "物理介质依赖子层"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第5章第10题",
+      "answerNote": "照片确认平台标答 A；LLC通常也不属于物理层，题目未充分说明“管理层”含义，仍有单选不唯一疑点。"
+    },
+    {
+      "id": "iot_hw_ch5_sc_11",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 11,
+      "stem": "下列关于 IEEE 802.11gWLAN设备描述正确的是()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IEEE 802.1lg设备兼容IEEE802.1la设备"
+        },
+        {
+          "letter": "B",
+          "text": "IEEE802.1lg设备不兼容IEEE802.11b设备"
+        },
+        {
+          "letter": "C",
+          "text": "IEEE 802.1lg 54Mb/s的调制方式与IEEE802.11a 54Mb/s的调制方式相同，都采用了OFDM技术"
+        },
+        {
+          "letter": "D",
+          "text": "IEEE 802.11g提供的最高速率与IEEE802.11b相同"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第5章第11题",
+      "answerNote": "照片选项若干标准号呈“802.1lg、802.1la”的字形，原样记录，标准拼写另作理解；不因此改动平台标答 C。"
+    },
+    {
+      "id": "iot_hw_ch5_sc_12",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 12,
+      "stem": "以下AP的组网模式中不正确的是()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "接入点模式"
+        },
+        {
+          "letter": "B",
+          "text": "AP客户端模式"
+        },
+        {
+          "letter": "C",
+          "text": "点对服务器模式"
+        },
+        {
+          "letter": "D",
+          "text": "无线中继模式"
+        }
+      ],
+      "answer": "C",
+      "source": "01-章节作业题库 · 第5章第12题"
+    },
+    {
+      "id": "iot_hw_ch5_sc_13",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 13,
+      "stem": "下列设备中不会对当前WLAN产生电磁干扰的是()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "微波炉"
+        },
+        {
+          "letter": "B",
+          "text": "蓝牙设备"
+        },
+        {
+          "letter": "C",
+          "text": "其他网络的 AP"
+        },
+        {
+          "letter": "D",
+          "text": "GSM手机"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第5章第13题",
+      "answerNote": "照片把“C.其他网络的 APD.GSM手机”连排，此处依据可见D标签分行，没有新增选项。平台标答确为 B，但蓝牙可能干扰2.4 GHz WLAN，技术疑点保留。"
+    },
+    {
+      "id": "iot_hw_ch5_sc_14",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 14,
+      "stem": "一个无线 AP以及关联的无线客户端被称为一个()。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IBSS"
+        },
+        {
+          "letter": "B",
+          "text": "BSS"
+        },
+        {
+          "letter": "C",
+          "text": "ESS"
+        },
+        {
+          "letter": "D",
+          "text": "AC"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第5章第14题"
+    },
+    {
+      "id": "iot_hw_ch5_sc_15",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第5章",
+      "number": 15,
+      "stem": "某学生在自习室使用无线连接到其试验合作者的笔记本电脑，其使用的是()\n模式。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ad-Hoc"
+        },
+        {
+          "letter": "B",
+          "text": "基础结构"
+        },
+        {
+          "letter": "C",
+          "text": "固定基站"
+        },
+        {
+          "letter": "D",
+          "text": "漫游"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第5章第15题"
+    },
+    {
+      "id": "iot_hw_ch8_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第8章",
+      "number": 1,
+      "stem": "采用()技术可以提高第三代移动通信系统的容量及服务质量。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "智能天线阵"
+        },
+        {
+          "letter": "B",
+          "text": "小区制"
+        },
+        {
+          "letter": "C",
+          "text": "初始同步"
+        },
+        {
+          "letter": "D",
+          "text": "多用户检测"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第8章第1题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。\n题干只问“可以提高”，范围较宽；其他技术是否也满足条件，需对照课件限定，暂不宣称 A 唯一正确。"
+    },
+    {
+      "id": "iot_hw_ch8_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第8章",
+      "number": 2,
+      "stem": "()是区别移动用户的标志,存储在SIM卡中,可用于区别移动用户的有效信息。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IMEI"
+        },
+        {
+          "letter": "B",
+          "text": "IMSI"
+        },
+        {
+          "letter": "C",
+          "text": "MSISDN"
+        },
+        {
+          "letter": "D",
+          "text": "MSRN"
+        }
+      ],
+      "answer": "B",
+      "source": "01-章节作业题库 · 第8章第2题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。"
+    },
+    {
+      "id": "iot_hw_ch8_sc_3",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第8章",
+      "number": 3,
+      "stem": "大区制是指在一个服务区内()基站,负责移动通信的联络和控制。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "有多"
+        },
+        {
+          "letter": "B",
+          "text": "只有两个"
+        },
+        {
+          "letter": "C",
+          "text": "最多两个"
+        },
+        {
+          "letter": "D",
+          "text": "只有一个"
+        }
+      ],
+      "answer": "D",
+      "source": "01-章节作业题库 · 第8章第3题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。"
+    },
+    {
+      "id": "iot_hw_ch8_sc_4",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "作业·第8章",
+      "number": 4,
+      "stem": "()是无线电台站的一种形式,是指在一定的无线电覆盖区中,通过移动通信交换中心与移动电话终端之间进行信息传递的无线电收发信电台。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "基站"
+        },
+        {
+          "letter": "B",
+          "text": "移动台"
+        },
+        {
+          "letter": "C",
+          "text": "MSC"
+        },
+        {
+          "letter": "D",
+          "text": "天馈系统"
+        }
+      ],
+      "answer": "A",
+      "source": "01-章节作业题库 · 第8章第4题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。"
+    },
+    {
+      "id": "iot_hw_ch8_fb_5",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第8章",
+      "number": 5,
+      "passage": "第四代移动通信技术发展到今天，包括{{1}}和{{2}}两种制式。",
+      "blanks": {
+        "1": "TD-LTE",
+        "2": "FDD-LTE"
+      },
+      "source": "01-章节作业题库 · 第8章第5题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。\n该题给出的两种制式是 LTE 的双工模式分类，不能把“发展到今天”当作不受时间与标准范围限制的结论。"
+    },
+    {
+      "id": "iot_hw_ch8_fb_6",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第8章",
+      "number": 6,
+      "passage": "OFDM即{{1}}是一种能够充分利用频谱资源的多载波传输方式。",
+      "blanks": {
+        "1": "正交频分复用"
+      },
+      "source": "01-章节作业题库 · 第8章第6题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。"
+    },
+    {
+      "id": "iot_hw_ch8_fb_7",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第8章",
+      "number": 7,
+      "passage": "{{1}}是指移动用户的终端设备,可以分为车载型、便携型和手持型。其中手持型俗称“手机”。",
+      "blanks": {
+        "1": "移动台/Mobile Station"
+      },
+      "source": "01-章节作业题库 · 第8章第7题",
+      "accept": {
+        "1": [
+          "MS"
+        ]
+      },
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。"
+    },
+    {
+      "id": "iot_hw_ch8_fb_8",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第8章",
+      "number": 8,
+      "passage": "{{1}}是将整个服务区划分为若干个小无线区,每个小无线区域分别设置一个基站，负责本区的移动通信的联络和控制。",
+      "blanks": {
+        "1": "小区制"
+      },
+      "source": "01-章节作业题库 · 第8章第8题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。"
+    },
+    {
+      "id": "iot_hw_ch8_fb_9",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "作业·第8章",
+      "number": 9,
+      "passage": "CDMA是指一种{{1}}数字式通信技术,通过独特的代码序列建立信道,可用于第二代和第三代移动通信技术中的任何一种协议。",
+      "blanks": {
+        "1": "扩频多址"
+      },
+      "source": "01-章节作业题库 · 第8章第9题",
+      "answerNote": "第八章暂无原图照片核验，保留先前粘贴记录。\n“任何一种协议”表述过宽，需区分具体 2G/3G 制式；填空“扩频多址”原样保留。"
+    },
+    {
+      "id": "iot_rev_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 1,
+      "stem": "1998年5 月，5 家著名厂商在联合开展短程无线通信技术的标准化活动时提出了蓝牙技术，（    ）公司没有参与其中。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "爱立信"
+        },
+        {
+          "letter": "B",
+          "text": "诺基亚"
+        },
+        {
+          "letter": "C",
+          "text": "东芝"
+        },
+        {
+          "letter": "D",
+          "text": "联想"
+        },
+        {
+          "letter": "E",
+          "text": "Intel"
+        },
+        {
+          "letter": "F",
+          "text": "IBM"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第1题"
+    },
+    {
+      "id": "iot_rev_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 2,
+      "stem": "蓝牙无线技术是在两个设备间进行无线短距离通信的最简单、最便捷的方法。（     ）不是蓝牙的技术优势。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "全球可用"
+        },
+        {
+          "letter": "B",
+          "text": "易于使用"
+        },
+        {
+          "letter": "C",
+          "text": "自组织和自愈功能"
+        },
+        {
+          "letter": "D",
+          "text": "通用规格"
+        }
+      ],
+      "answer": "C",
+      "source": "02-物联网通信技术复习资料 · 单选题 第2题"
+    },
+    {
+      "id": "iot_rev_sc_3",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 3,
+      "stem": "蓝牙由几大关键技术支持，（    ）应排除在外。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IEEE802.11b局域网协议"
+        },
+        {
+          "letter": "B",
+          "text": "调制方式"
+        },
+        {
+          "letter": "C",
+          "text": "跳频技术"
+        },
+        {
+          "letter": "D",
+          "text": "网络拓扑结构"
+        }
+      ],
+      "answer": "A",
+      "source": "02-物联网通信技术复习资料 · 单选题 第3题"
+    },
+    {
+      "id": "iot_rev_sc_4",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 4,
+      "stem": "组成一个家庭网络一般由三部分组成，（   ）是多余的。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "智能家庭网关"
+        },
+        {
+          "letter": "B",
+          "text": "后台维护系统"
+        },
+        {
+          "letter": "C",
+          "text": "智能应用终端"
+        },
+        {
+          "letter": "D",
+          "text": "家庭内部的通信协议"
+        }
+      ],
+      "answer": "B",
+      "source": "02-物联网通信技术复习资料 · 单选题 第4题"
+    },
+    {
+      "id": "iot_rev_sc_5",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 5,
+      "stem": "蓝牙技术工作在（   ）频段。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.4GHz"
+        },
+        {
+          "letter": "B",
+          "text": "5.0GHz"
+        },
+        {
+          "letter": "C",
+          "text": "900MHz"
+        },
+        {
+          "letter": "D",
+          "text": "100GHz"
+        }
+      ],
+      "answer": "A",
+      "source": "02-物联网通信技术复习资料 · 单选题 第5题"
+    },
+    {
+      "id": "iot_rev_sc_6",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 6,
+      "stem": "下面（    ）不是ZIGBee技术的优点。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "近距离"
+        },
+        {
+          "letter": "B",
+          "text": "高功耗"
+        },
+        {
+          "letter": "C",
+          "text": "低复杂度"
+        },
+        {
+          "letter": "D",
+          "text": "低数据速率"
+        }
+      ],
+      "answer": "B",
+      "source": "02-物联网通信技术复习资料 · 单选题 第6题"
+    },
+    {
+      "id": "iot_rev_sc_8",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 8,
+      "stem": "作为ZIGBee技术的物理层和媒体访问控制子层的标准协议是（    ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IEEE 802.15.4"
+        },
+        {
+          "letter": "B",
+          "text": "IEEE 802.11b"
+        },
+        {
+          "letter": "C",
+          "text": "IEEE 802.3"
+        },
+        {
+          "letter": "D",
+          "text": "IEEE 802.15.1"
+        }
+      ],
+      "answer": "A",
+      "source": "02-物联网通信技术复习资料 · 单选题 第8题"
+    },
+    {
+      "id": "iot_rev_sc_9",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 9,
+      "stem": "ZigBee网络典型的休眠激活的时延是（    ）ms。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "30"
+        },
+        {
+          "letter": "B",
+          "text": "20"
+        },
+        {
+          "letter": "C",
+          "text": "10"
+        },
+        {
+          "letter": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第9题",
+      "answerNote": "原资料提示：本题考察 ZigBee 从休眠到激活的时延，单位为 ms，不要误记成传输距离。"
+    },
+    {
+      "id": "iot_rev_sc_10",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 10,
+      "stem": "ZIGBee的工作频段分为（    ）",
+      "options": [
+        {
+          "letter": "A",
+          "text": "433MHz、915MHz、2.4GHz"
+        },
+        {
+          "letter": "B",
+          "text": "433MHz、868MHz、2.4GHz"
+        },
+        {
+          "letter": "C",
+          "text": "868MHz、915MHz、2.4GHz"
+        },
+        {
+          "letter": "D",
+          "text": "433MHz、868MHz、915MHz"
+        }
+      ],
+      "answer": "C",
+      "source": "02-物联网通信技术复习资料 · 单选题 第10题"
+    },
+    {
+      "id": "iot_rev_sc_11",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 11,
+      "stem": "在 ZIGBee网络中，2.4GHz的物理层的数据传输速率为（    ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10kb/s"
+        },
+        {
+          "letter": "B",
+          "text": "20kb/s"
+        },
+        {
+          "letter": "C",
+          "text": "40kb/s"
+        },
+        {
+          "letter": "D",
+          "text": "250kb/s"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第11题"
+    },
+    {
+      "id": "iot_rev_sc_12",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 12,
+      "stem": "ZigBee使用了3 个频段，其中2450MHz定义了（    ）个频道。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1"
+        },
+        {
+          "letter": "B",
+          "text": "10"
+        },
+        {
+          "letter": "C",
+          "text": "16"
+        },
+        {
+          "letter": "D",
+          "text": "20"
+        }
+      ],
+      "answer": "C",
+      "source": "02-物联网通信技术复习资料 · 单选题 第12题"
+    },
+    {
+      "id": "iot_rev_sc_13",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 13,
+      "stem": "新节点加入网络后，其短地址由（    ）分配。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "自己获取"
+        },
+        {
+          "letter": "B",
+          "text": "协调器节点"
+        },
+        {
+          "letter": "C",
+          "text": "路由器节点"
+        },
+        {
+          "letter": "D",
+          "text": "父节点"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第13题"
+    },
+    {
+      "id": "iot_rev_sc_14",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 14,
+      "stem": "下列在ZigBee技术中，各英文缩写与中文解释对应错误的是（    ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "FFD：全功能设备"
+        },
+        {
+          "letter": "B",
+          "text": "RFD：精简功能设备"
+        },
+        {
+          "letter": "C",
+          "text": "APS：应用服务"
+        },
+        {
+          "letter": "D",
+          "text": "ZDO：ZigBee设备对象"
+        }
+      ],
+      "answer": "C",
+      "source": "02-物联网通信技术复习资料 · 单选题 第14题"
+    },
+    {
+      "id": "iot_rev_sc_17",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 17,
+      "stem": "ZigBee适应的应用场合为（    ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "个人健康监护"
+        },
+        {
+          "letter": "B",
+          "text": "玩具和游戏"
+        },
+        {
+          "letter": "C",
+          "text": "家庭自动化"
+        },
+        {
+          "letter": "D",
+          "text": "上述全部"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第17题"
+    },
+    {
+      "id": "iot_rev_sc_18",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 18,
+      "stem": "request原语是（    ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "确认原语"
+        },
+        {
+          "letter": "B",
+          "text": "指示原语"
+        },
+        {
+          "letter": "C",
+          "text": "响应原语"
+        },
+        {
+          "letter": "D",
+          "text": "请求原语"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第18题"
+    },
+    {
+      "id": "iot_rev_sc_19",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 19,
+      "stem": "一个ZigBee网络最多可容纳（     ）个节点。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "255"
+        },
+        {
+          "letter": "B",
+          "text": "1023"
+        },
+        {
+          "letter": "C",
+          "text": "32767"
+        },
+        {
+          "letter": "D",
+          "text": "65535"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第19题"
+    },
+    {
+      "id": "iot_rev_sc_21",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 21,
+      "stem": "LoRa可达到的最远通信距离是（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5km"
+        },
+        {
+          "letter": "B",
+          "text": "10km"
+        },
+        {
+          "letter": "C",
+          "text": "15km"
+        },
+        {
+          "letter": "D",
+          "text": "20km"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第21题"
+    },
+    {
+      "id": "iot_rev_sc_22",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 22,
+      "stem": "在同样的频段下，NB-IOT相比现有移动通信网络具有20dB 增益，体现的NB-IOT的特点是（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "低功耗"
+        },
+        {
+          "letter": "B",
+          "text": "广覆盖"
+        },
+        {
+          "letter": "C",
+          "text": "低成本"
+        },
+        {
+          "letter": "D",
+          "text": "大连接"
+        }
+      ],
+      "answer": "B",
+      "source": "02-物联网通信技术复习资料 · 单选题 第22题"
+    },
+    {
+      "id": "iot_rev_sc_23",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 23,
+      "stem": "LoRaWAN的网络结构主要采用（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "总线结构"
+        },
+        {
+          "letter": "B",
+          "text": "树形结构"
+        },
+        {
+          "letter": "C",
+          "text": "星型结构"
+        },
+        {
+          "letter": "D",
+          "text": "Mesh结构"
+        }
+      ],
+      "answer": "C",
+      "source": "02-物联网通信技术复习资料 · 单选题 第23题"
+    },
+    {
+      "id": "iot_rev_sc_24",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 24,
+      "stem": "NB-IOT技术可以支持每个小区有高达5 万个用户终端与核心网的连接，体现的NB-IOT的特点是（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "低功耗"
+        },
+        {
+          "letter": "B",
+          "text": "广覆盖"
+        },
+        {
+          "letter": "C",
+          "text": "低成本"
+        },
+        {
+          "letter": "D",
+          "text": "大连接"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第24题"
+    },
+    {
+      "id": "iot_rev_sc_25",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 25,
+      "stem": "NB-IOT技术可以保障待机时间可长达10 年，体现的NB-IOT的特点是（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "低功耗"
+        },
+        {
+          "letter": "B",
+          "text": "广覆盖"
+        },
+        {
+          "letter": "C",
+          "text": "低成本"
+        },
+        {
+          "letter": "D",
+          "text": "大连接"
+        }
+      ],
+      "answer": "A",
+      "source": "02-物联网通信技术复习资料 · 单选题 第25题"
+    },
+    {
+      "id": "iot_rev_sc_26",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 26,
+      "stem": "物联网的核心和基础仍然是（    ），它是在互联网基础上的延伸和扩展的网络。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "互联网"
+        },
+        {
+          "letter": "B",
+          "text": "电信网"
+        },
+        {
+          "letter": "C",
+          "text": "广播电视网"
+        },
+        {
+          "letter": "D",
+          "text": "无线传感网"
+        }
+      ],
+      "answer": "A",
+      "source": "02-物联网通信技术复习资料 · 单选题 第26题"
+    },
+    {
+      "id": "iot_rev_sc_27",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 27,
+      "stem": "（    ）信号代表消息的信号参量取值连续。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "模拟"
+        },
+        {
+          "letter": "B",
+          "text": "数字"
+        },
+        {
+          "letter": "C",
+          "text": "基带"
+        },
+        {
+          "letter": "D",
+          "text": "随机"
+        }
+      ],
+      "answer": "A",
+      "source": "02-物联网通信技术复习资料 · 单选题 第27题"
+    },
+    {
+      "id": "iot_rev_sc_28",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 28,
+      "stem": "RFID是指（    ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "射频识别技术"
+        },
+        {
+          "letter": "B",
+          "text": "红外连接技术"
+        },
+        {
+          "letter": "C",
+          "text": "近距离无线通信技术"
+        },
+        {
+          "letter": "D",
+          "text": "超宽带技术"
+        }
+      ],
+      "answer": "A",
+      "source": "02-物联网通信技术复习资料 · 单选题 第28题"
+    },
+    {
+      "id": "iot_rev_sc_29",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 29,
+      "stem": "蓝牙协议栈的中间协议层不包括（    ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "逻辑链路控制和适配协议（L2CAP）"
+        },
+        {
+          "letter": "B",
+          "text": "服务发现协议（SDP）"
+        },
+        {
+          "letter": "C",
+          "text": "串口仿真协议（RFCOMM）"
+        },
+        {
+          "letter": "D",
+          "text": "TCP/IP协议"
+        }
+      ],
+      "answer": "D",
+      "source": "02-物联网通信技术复习资料 · 单选题 第29题"
+    },
+    {
+      "id": "iot_rev_sc_30",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "题库·复习资料",
+      "number": 30,
+      "stem": "无线传感器网络是由具有感知、处理和无线通信能力的微型节点通过（    ）方式形成的网络。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "集中控制"
+        },
+        {
+          "letter": "B",
+          "text": "自组织"
+        },
+        {
+          "letter": "C",
+          "text": "人工配置"
+        },
+        {
+          "letter": "D",
+          "text": "有线连接"
+        }
+      ],
+      "answer": "B",
+      "source": "02-物联网通信技术复习资料 · 单选题 第30题"
+    },
+    {
+      "id": "iot_rev_mc_1",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 1,
+      "stem": "蓝牙协议栈的中间协议层包括（    ）",
+      "options": [
+        {
+          "letter": "A",
+          "text": "逻辑链路控制和适配协议（L2CAP）"
+        },
+        {
+          "letter": "B",
+          "text": "LMP"
+        },
+        {
+          "letter": "C",
+          "text": "服务发现协议（SDP）"
+        },
+        {
+          "letter": "D",
+          "text": "串口仿真协议（又称电缆替代协议，RFCOMM）"
+        },
+        {
+          "letter": "E",
+          "text": "电话控制协议（TCS）"
+        }
+      ],
+      "answer": "ACDE",
+      "source": "02-物联网通信技术复习资料 · 多选题 第1题"
+    },
+    {
+      "id": "iot_rev_mc_2",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 2,
+      "stem": "连接状态的蓝牙设备可以处于以下4种模式：激活、休眠、保持、监听。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "激活"
+        },
+        {
+          "letter": "B",
+          "text": "休眠"
+        },
+        {
+          "letter": "C",
+          "text": "保持"
+        },
+        {
+          "letter": "D",
+          "text": "监听；侦听"
+        }
+      ],
+      "answer": "ABCD",
+      "source": "02-物联网通信技术复习资料 · 多选题 第2题"
+    },
+    {
+      "id": "iot_rev_mc_3",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 3,
+      "stem": "无线局域网多用于以下场合(    )",
+      "options": [
+        {
+          "letter": "A",
+          "text": "无线接入网络信息系统"
+        },
+        {
+          "letter": "B",
+          "text": "难于布线的环境"
+        },
+        {
+          "letter": "C",
+          "text": "频繁变化的环境"
+        },
+        {
+          "letter": "D",
+          "text": "专门工程或高峰时间所需临时局域网"
+        },
+        {
+          "letter": "E",
+          "text": "流动工作者需随时获得信息的区域"
+        }
+      ],
+      "answer": "ABCDE",
+      "source": "02-物联网通信技术复习资料 · 多选题 第3题"
+    },
+    {
+      "id": "iot_rev_mc_4",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 4,
+      "stem": "无线局域网的拓扑结构包括（     ）",
+      "options": [
+        {
+          "letter": "A",
+          "text": "无中心拓扑"
+        },
+        {
+          "letter": "B",
+          "text": "单接入点方式"
+        },
+        {
+          "letter": "C",
+          "text": "多接入点方式"
+        },
+        {
+          "letter": "D",
+          "text": "多蜂窝漫游方式"
+        }
+      ],
+      "answer": "ABCD",
+      "source": "02-物联网通信技术复习资料 · 多选题 第4题"
+    },
+    {
+      "id": "iot_rev_mc_5",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 5,
+      "stem": "结合下图判断以下说法正确的是（     ）",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A 是C 的隐蔽点"
+        },
+        {
+          "letter": "B",
+          "text": "C 是A 的隐蔽点"
+        },
+        {
+          "letter": "C",
+          "text": "B 是C 的暴露点"
+        },
+        {
+          "letter": "D",
+          "text": "C 是B 的暴露点"
+        }
+      ],
+      "answer": "ABC",
+      "source": "02-物联网通信技术复习资料 · 多选题 第5题",
+      "images": [
+        "data/iot-comm/mc5_hidden_exposed.png"
+      ]
+    },
+    {
+      "id": "iot_rev_mc_7",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 7,
+      "stem": "SIFS用在以下场合（     ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "发送“确认帧ACK”"
+        },
+        {
+          "letter": "B",
+          "text": "发送“允许发送帧CTS”"
+        },
+        {
+          "letter": "C",
+          "text": "发送轮询的应答帧"
+        },
+        {
+          "letter": "D",
+          "text": "PCF方式中"
+        },
+        {
+          "letter": "E",
+          "text": "DCF方式中"
+        }
+      ],
+      "answer": "ABC",
+      "source": "02-物联网通信技术复习资料 · 多选题 第7题"
+    },
+    {
+      "id": "iot_rev_mc_9",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 9,
+      "stem": "以下哪些选项属于第二代移动通信系统？（   ）",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AMPS"
+        },
+        {
+          "letter": "B",
+          "text": "GSM"
+        },
+        {
+          "letter": "C",
+          "text": "窄带CDMA"
+        },
+        {
+          "letter": "D",
+          "text": "GPRS"
+        }
+      ],
+      "answer": "BC",
+      "source": "02-物联网通信技术复习资料 · 多选题 第9题"
+    },
+    {
+      "id": "iot_rev_mc_10",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 10,
+      "stem": "5G 的典型性能包括（    ）",
+      "options": [
+        {
+          "letter": "A",
+          "text": "更快的体验速率，可达1Gb/s，是 4G网络的100倍。"
+        },
+        {
+          "letter": "B",
+          "text": "更大的峰值速率，可以达到10~20Gb/s，是 4G的20 倍。"
+        },
+        {
+          "letter": "C",
+          "text": "更大的流量密度，每平方千米内可达10~100Tb/s。"
+        },
+        {
+          "letter": "D",
+          "text": "更低的空口时延，低至1ms，是4G 的1/5。"
+        },
+        {
+          "letter": "E",
+          "text": "更大的连接数密度，每平方千米内可达100万连接数。"
+        },
+        {
+          "letter": "F",
+          "text": "更快的移动性，可以达到500km/h以上移动速率，是4G的 4 倍。"
+        }
+      ],
+      "answer": "ABCDEF",
+      "source": "02-物联网通信技术复习资料 · 多选题 第10题"
+    },
+    {
+      "id": "iot_rev_mc_11",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 11,
+      "stem": "超高可靠低时延通信主要面向（   ）等对时延和可靠性具有极高要求的垂直行业应用需求。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "工业控制"
+        },
+        {
+          "letter": "B",
+          "text": "远程医疗"
+        },
+        {
+          "letter": "C",
+          "text": "智能家居"
+        },
+        {
+          "letter": "D",
+          "text": "自动驾驶"
+        }
+      ],
+      "answer": "ABD",
+      "source": "02-物联网通信技术复习资料 · 多选题 第11题"
+    },
+    {
+      "id": "iot_rev_mc_12",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 12,
+      "stem": "海量机器类通信主要面向（   ）等以数据采集为目标的应用需求。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "移动互联网流量爆炸式增长"
+        },
+        {
+          "letter": "B",
+          "text": "智慧城市"
+        },
+        {
+          "letter": "C",
+          "text": "智能家居"
+        },
+        {
+          "letter": "D",
+          "text": "环境监测"
+        }
+      ],
+      "answer": "BCD",
+      "source": "02-物联网通信技术复习资料 · 多选题 第12题"
+    },
+    {
+      "id": "iot_rev_mc_13",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 13,
+      "stem": "一个典型移动通信网组成部分包括（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "移动台（MS）"
+        },
+        {
+          "letter": "B",
+          "text": "基站（BS）"
+        },
+        {
+          "letter": "C",
+          "text": "移动业务交换中心（MSC）"
+        },
+        {
+          "letter": "D",
+          "text": "中继传输系统"
+        },
+        {
+          "letter": "E",
+          "text": "操作维护中心（OMC）"
+        },
+        {
+          "letter": "F",
+          "text": "数据库"
+        }
+      ],
+      "answer": "ABCDEF",
+      "source": "02-物联网通信技术复习资料 · 多选题 第13题"
+    },
+    {
+      "id": "iot_rev_mc_14",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 14,
+      "stem": "以下名词及其缩写对应关系正确的是（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PSTN:公共交换电话网络"
+        },
+        {
+          "letter": "B",
+          "text": "BS：移动业务交换中心"
+        },
+        {
+          "letter": "C",
+          "text": "PDN:公用数据网"
+        },
+        {
+          "letter": "D",
+          "text": "ISDN:综合业务数字网"
+        }
+      ],
+      "answer": "ACD",
+      "source": "02-物联网通信技术复习资料 · 多选题 第14题"
+    },
+    {
+      "id": "iot_rev_mc_15",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 15,
+      "stem": "移动通信网中数据库包括（   ）",
+      "options": [
+        {
+          "letter": "A",
+          "text": "归属位置寄存器（HLR）"
+        },
+        {
+          "letter": "B",
+          "text": "访问位置寄存器（VLR）"
+        },
+        {
+          "letter": "C",
+          "text": "鉴权认证中心（AUC）"
+        },
+        {
+          "letter": "D",
+          "text": "设备识别寄存器（EIR）"
+        }
+      ],
+      "answer": "ABCD",
+      "source": "02-物联网通信技术复习资料 · 多选题 第15题"
+    },
+    {
+      "id": "iot_rev_mc_16",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 16,
+      "stem": "GSM逻辑信道包括业务信道和控制信道。控制信道包括广播信道、公共控制信道和专用控制信道。其中，公共控制信道又包括（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "随机接入信道"
+        },
+        {
+          "letter": "B",
+          "text": "接入允许信道"
+        },
+        {
+          "letter": "C",
+          "text": "寻呼信道"
+        },
+        {
+          "letter": "D",
+          "text": "物理信道"
+        }
+      ],
+      "answer": "ABC",
+      "source": "02-物联网通信技术复习资料 · 多选题 第16题"
+    },
+    {
+      "id": "iot_rev_mc_17",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 17,
+      "stem": "一次成功的移动用户呼叫接续步骤包括（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "移动台与基站之间建立专用控制信道"
+        },
+        {
+          "letter": "B",
+          "text": "完成鉴权和有关密码的计算"
+        },
+        {
+          "letter": "C",
+          "text": "呼叫建立过程"
+        },
+        {
+          "letter": "D",
+          "text": "建立业务信道"
+        },
+        {
+          "letter": "E",
+          "text": "话终挂机"
+        }
+      ],
+      "answer": "ABCDE",
+      "source": "02-物联网通信技术复习资料 · 多选题 第17题"
+    },
+    {
+      "id": "iot_rev_mc_18",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "题库·复习资料",
+      "number": 18,
+      "stem": "CDMA的优势包括（   ）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "系统容量大"
+        },
+        {
+          "letter": "B",
+          "text": "保密性好"
+        },
+        {
+          "letter": "C",
+          "text": "软切换"
+        },
+        {
+          "letter": "D",
+          "text": "软容量"
+        },
+        {
+          "letter": "E",
+          "text": "频率规划简单"
+        }
+      ],
+      "answer": "ABCDE",
+      "source": "02-物联网通信技术复习资料 · 多选题 第18题"
+    },
+    {
+      "id": "iot_rev_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 1,
+      "passage": "一个蓝牙微微网可以连接{{1}}台处于活动模式的设备。",
+      "blanks": {
+        "1": "8"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第1题",
+      "accept": {
+        "1": [
+          "八"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 2,
+      "passage": "蓝牙协议栈分为底层硬件模块、中间协议层、{{1}}三大部分。",
+      "blanks": {
+        "1": "高端应用协议层"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第2题"
+    },
+    {
+      "id": "iot_rev_fb_6",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 6,
+      "passage": "微微网可以提供点到点和{{1}}的无线通信方式。",
+      "blanks": {
+        "1": "点到多点"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第6题",
+      "accept": {
+        "1": [
+          "点对多点"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_7",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 7,
+      "passage": "{{1}}是由多个独立、非同步的微微网形成的。",
+      "blanks": {
+        "1": "散射网"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第7题",
+      "accept": {
+        "1": [
+          "分散网",
+          "分布式网络"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_8",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 8,
+      "passage": "蓝牙设备包括以下两种主状态：待机和{{1}}。",
+      "blanks": {
+        "1": "连接"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第8题"
+    },
+    {
+      "id": "iot_rev_fb_9",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 9,
+      "passage": "节点的网络深度是指从节点到根节点协调器的{{1}}，网络深度标识节点在网络拓扑图中的层次位置。",
+      "blanks": {
+        "1": "最短跳数"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第9题",
+      "accept": {
+        "1": [
+          "最少跳数"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_10",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 10,
+      "passage": "ZIGBee是一种开放式的基于{{1}}标准的低功耗局域网协议。",
+      "blanks": {
+        "1": "IEEE 802.15.4"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第10题",
+      "accept": {
+        "1": [
+          "802.15.4"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_11",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 11,
+      "passage": "ZIGBee 采用了{{1}}的碰撞避免机制来解决信道访问时的冲突。",
+      "blanks": {
+        "1": "CSMA/CA"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第11题"
+    },
+    {
+      "id": "iot_rev_fb_12",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 12,
+      "passage": "ZIGBee技术的安全性高，其加密技术采用了{{1}}算法。",
+      "blanks": {
+        "1": "AES-128"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第12题",
+      "accept": {
+        "1": [
+          "AES128"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_13",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 13,
+      "passage": "ZIGBee网络节点连接进入网络的时延为{{1}}ms",
+      "blanks": {
+        "1": "30"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第13题"
+    },
+    {
+      "id": "iot_rev_fb_14",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 14,
+      "passage": "ZigBee协议栈共包括四层，分别为物理层、数据链路层、网络层和应用层。其中，物理层和数据链路层是由{{1}}标准定义的，网络层和应用层由{{2}}制定。",
+      "blanks": {
+        "1": "IEEE 802.15.4",
+        "2": "ZigBee联盟"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第14题",
+      "accept": {
+        "1": [
+          "802.15.4"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_15",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 15,
+      "passage": "在 ZigBee网络路由协议中，节点存储的数据结构包括路由表、{{1}}和邻居节点列表。",
+      "blanks": {
+        "1": "路由发现表"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第15题"
+    },
+    {
+      "id": "iot_rev_fb_16",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 16,
+      "passage": "当协调器建立一个新的网络后，首先将自己的16 位网络地址初始化为0，网络深度初始化为{{1}}。",
+      "blanks": {
+        "1": "0"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第16题"
+    },
+    {
+      "id": "iot_rev_fb_17",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 17,
+      "passage": "当一个路由器节点的Cskip(d)为{{1}}时，它就不再具备为子节点分配地址的能力。",
+      "blanks": {
+        "1": "0"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第17题"
+    },
+    {
+      "id": "iot_rev_fb_18",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 18,
+      "passage": "ZigBee 网络中的应用程序框架是为驻扎在 ZIGBee 设备中的应用对象提供活动的环境，最多可以定义{{1}}个相对独立的应用对象。",
+      "blanks": {
+        "1": "240"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第18题"
+    },
+    {
+      "id": "iot_rev_fb_19",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 19,
+      "passage": "ZIGBee原语有四种类型，分别是{{1}}、指示原语、响应原语和确认原语。",
+      "blanks": {
+        "1": "请求原语"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第19题"
+    },
+    {
+      "id": "iot_rev_fb_20",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 20,
+      "passage": "ZIGBee网络中包括两种无线设备，它们是{{1}}和精简功能设备。",
+      "blanks": {
+        "1": "全功能设备"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第20题",
+      "accept": {
+        "1": [
+          "FFD",
+          "全功能设备(FFD)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_21",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 21,
+      "passage": "ZigBee网络中有三种类型的节点，分别是{{1}}、ZIGBee路由器节点和ZIGBee终端节点。",
+      "blanks": {
+        "1": "ZigBee协调器"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第21题",
+      "accept": {
+        "1": [
+          "ZIGBee协调器节点",
+          "ZigBee协调器节点",
+          "协调器",
+          "协调器节点"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_22",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 22,
+      "passage": "ZIGBee网络中的每个节点都有一个{{1}}和一个64位 IEEE扩展地址。",
+      "blanks": {
+        "1": "16位网络地址"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第22题",
+      "accept": {
+        "1": [
+          "16位网络短地址",
+          "16位IEEE短地址"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_25",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 25,
+      "passage": "ZigBee协议为了实现层与层之间的关联，采用了称为服务{{1}}的操作。",
+      "blanks": {
+        "1": "原语"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第25题"
+    },
+    {
+      "id": "iot_rev_fb_26",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 26,
+      "passage": "{{1}}是利用射频无线信道或红外信道取代有线传输介质所构成的局域网络。",
+      "blanks": {
+        "1": "无线局域网"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第26题",
+      "accept": {
+        "1": [
+          "WLAN",
+          "无线局域网(WLAN)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_27",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 27,
+      "passage": "IEEE 802.11标准规定无线局域网的最小构件是{{1}}",
+      "blanks": {
+        "1": "基本服务集"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第27题",
+      "accept": {
+        "1": [
+          "BSS",
+          "Basic Service Set",
+          "基本服务集(BSS)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_28",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 28,
+      "passage": "一个{{1}}包括两个或更多的BSS，而这些BSS通过分配系统连接在一起。",
+      "blanks": {
+        "1": "扩展服务集"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第28题",
+      "accept": {
+        "1": [
+          "ESS",
+          "Extension Service Set",
+          "扩展服务集(ESS)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_29",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 29,
+      "passage": "IEEE802.11 MAC帧包括控制帧、{{1}}和管理帧。",
+      "blanks": {
+        "1": "数据帧"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第29题"
+    },
+    {
+      "id": "iot_rev_fb_30",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 30,
+      "passage": "IEEE 802.11的MAC子层包括分布协调功能和{{1}}。",
+      "blanks": {
+        "1": "点协调功能"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第30题",
+      "accept": {
+        "1": [
+          "PCF",
+          "点协调功能(PCF)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_32",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 32,
+      "passage": "{{1}}是指通信的一方或双方可以在移动中进行的通信过程，也就是说，至少有一方具有可移动性。",
+      "blanks": {
+        "1": "移动通信"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第32题"
+    },
+    {
+      "id": "iot_rev_fb_33",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 33,
+      "passage": "移动通信的分类包括集群移动通信、{{1}}、{{2}}、无绳电话和无线寻呼系统。",
+      "blanks": {
+        "1": "公用移动通信系统",
+        "2": "卫星移动通信"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第33题"
+    },
+    {
+      "id": "iot_rev_fb_34",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 34,
+      "passage": "目前第三代移动通信系统采用3种标准，它们是{{1}}、CDMA2000和{{2}}。",
+      "blanks": {
+        "1": "TD-SCDMA",
+        "2": "WCDMA"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第34题"
+    },
+    {
+      "id": "iot_rev_fb_35",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 35,
+      "passage": "LTE 包括 FDD-LTE和{{1}}两种标准。",
+      "blanks": {
+        "1": "TD-LTE"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第35题"
+    },
+    {
+      "id": "iot_rev_fb_36",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 36,
+      "passage": "5G 是具有{{1}}、{{2}}和大连接特点的新一代宽带移动通信技术，是实现人、机、物互联的网络基础设施。",
+      "blanks": {
+        "1": "高速率",
+        "2": "低延时"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第36题",
+      "accept": {
+        "2": [
+          "低时延"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_37",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 37,
+      "passage": "国际电信联盟（ITU）定义了 5G 的三大类应用场景：增强移动宽带（eMBB）、{{1}}和海量机器类通信（mMTC）。",
+      "blanks": {
+        "1": "超高可靠低时延通信"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第37题",
+      "accept": {
+        "1": [
+          "uRLLC",
+          "超高可靠低时延通信(uRLLC)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_38",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 38,
+      "passage": "第一代移动通信系统采用频分多址（FDMA）技术，第二代移动通信系统采用{{1}}和{{2}}技术，第三代移动通信系统采用码分多址（CDMA）技术，第四代移动通信系统和第五代移动通信系统采用正交频分多址（OFDMA）技术。",
+      "blanks": {
+        "1": "时分多址(TDMA)",
+        "2": "码分多址(CDMA)"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第38题",
+      "accept": {
+        "1": [
+          "时分多址",
+          "TDMA"
+        ],
+        "2": [
+          "码分多址",
+          "CDMA"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_39",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 39,
+      "passage": "移动通信网的覆盖方式可分为大区制和{{1}}。",
+      "blanks": {
+        "1": "小区制"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第39题"
+    },
+    {
+      "id": "iot_rev_fb_40",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 40,
+      "passage": "移动通信系统的工作方式可以分为单工方式、半双工方式和{{1}}。",
+      "blanks": {
+        "1": "全双工方式"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第40题",
+      "accept": {
+        "1": [
+          "全双工"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_41",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 41,
+      "passage": "{{1}}是指通信双方在某一时刻只能处于一种工作状态：或接收，或发送，而不能同时进行收发，通信双方需要交替进行收信和发信。单工方式一般用于点对点通信，如对讲系统。",
+      "blanks": {
+        "1": "单工方式"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第41题",
+      "accept": {
+        "1": [
+          "单工"
+        ]
+      },
+      "answerNote": "原资料疑点：题干描述“通信双方不能同时收发、需要交替通信”在常规通信术语中对应“半双工”，此处原资料标答为“单工方式”，复习时请结合教材核对。"
+    },
+    {
+      "id": "iot_rev_fb_42",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 42,
+      "passage": "{{1}}是指通信中有一方（常指基站）可以同时收发信息，而另一方（移动台）则以单工方式工作。半双工方式常用于专用移动通信系统，如调度系统。",
+      "blanks": {
+        "1": "半双工方式"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第42题",
+      "accept": {
+        "1": [
+          "半双工"
+        ]
+      },
+      "answerNote": "原资料疑点：原资料把“一方可同时收发、另一方以单工方式工作”标为“半双工方式”，与第41题表述需结合教材术语对照核对。"
+    },
+    {
+      "id": "iot_rev_fb_43",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 43,
+      "passage": "{{1}}是指通信双方均可同时接收和发送信息。这种方式适用于公用移动通信系统。",
+      "blanks": {
+        "1": "全双工方式"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第43题",
+      "accept": {
+        "1": [
+          "全双工"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_44",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 44,
+      "passage": "移动通信网中的几种号码包括移动台号簿号码（MSISDN）、{{1}}、国际移动台设备标识号（IMEI）、{{2}}和{{3}}。",
+      "blanks": {
+        "1": "国际移动用户标识号(IMSI)",
+        "2": "临时移动用户识别码(TMSI)",
+        "3": "移动台漫游号码(MSRN)"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第44题",
+      "accept": {
+        "1": [
+          "国际移动用户标识号",
+          "IMSI"
+        ],
+        "2": [
+          "临时移动用户识别码",
+          "TMSI"
+        ],
+        "3": [
+          "移动台漫游号码",
+          "MSRN"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_45",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 45,
+      "passage": "为了对IMSI保密，在空中传送用户识别码时用{{1}}来代替IMSI。",
+      "blanks": {
+        "1": "TMSI"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第45题",
+      "accept": {
+        "1": [
+          "临时移动用户识别码",
+          "临时移动用户识别码(TMSI)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_46",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 46,
+      "passage": "每一个TDMA基本帧含{{1}}个时隙",
+      "blanks": {
+        "1": "8"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第46题",
+      "accept": {
+        "1": [
+          "八"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_47",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 47,
+      "passage": "{{1}}是移动台不用进行位置更新就可以自由移动的区域。",
+      "blanks": {
+        "1": "位置区"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第47题"
+    },
+    {
+      "id": "iot_rev_fb_48",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 48,
+      "passage": "{{1}}是指当通话中的移动台从一个小区进入另一个小区时，网络能够把移动台从原小区所用的信道切换到新小区的某一信道，而保证用户的通话不中断。",
+      "blanks": {
+        "1": "越区切换"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第48题"
+    },
+    {
+      "id": "iot_rev_fb_49",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 49,
+      "passage": "GPRS是通过在GSM系统中增加{{1}}、GGSN两个功能实体实现的。",
+      "blanks": {
+        "1": "SGSN"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第49题",
+      "accept": {
+        "1": [
+          "GPRS网关支持节点",
+          "GPRS服务支持节点",
+          "GPRS网关支持节点(SGSN)"
+        ]
+      },
+      "answerNote": "原资料答案括号内误写为“GPRS网关支持节点”（通常 GGSN 为网关支持节点，SGSN 为服务支持节点），复习时请注意区分。"
+    },
+    {
+      "id": "iot_rev_fb_50",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 50,
+      "passage": "{{1}}是指先与新基站建立好无线链路之后才断开与原基站的无线链路。",
+      "blanks": {
+        "1": "软切换"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第50题"
+    },
+    {
+      "id": "iot_rev_fb_51",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 51,
+      "passage": "CDMA系统中越区切换可分为：软切换、{{1}}和{{2}}。",
+      "blanks": {
+        "1": "硬切换",
+        "2": "更软切换"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第51题"
+    },
+    {
+      "id": "iot_rev_fb_52",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 52,
+      "passage": "3G 适应多种环境，采用多层小区结构，即微微蜂窝、{{1}}、宏蜂窝，将地面移动通信系统和卫星移动通信系统结合在一起，与不同网络互通，提供无缝漫游和业务一致性，网络终端具有多样性。",
+      "blanks": {
+        "1": "微蜂窝"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第52题"
+    },
+    {
+      "id": "iot_rev_fb_53",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 53,
+      "passage": "NB-IOT的特点包括{{1}}、{{2}}、{{3}}和{{4}}。",
+      "blanks": {
+        "1": "广覆盖",
+        "2": "低功耗",
+        "3": "低成本",
+        "4": "大连接"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第53题"
+    },
+    {
+      "id": "iot_rev_fb_54",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 54,
+      "passage": "NB-IOT支持{{1}}、{{2}}和{{3}}三种部署方式。",
+      "blanks": {
+        "1": "独立部署",
+        "2": "保护频段部署",
+        "3": "频段带内部署"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第54题"
+    },
+    {
+      "id": "iot_rev_fb_55",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 55,
+      "passage": "NB-IOT的系统带宽为{{1}}，系统上下行有效传输带宽为{{2}}。",
+      "blanks": {
+        "1": "200kHz",
+        "2": "180kHz"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第55题",
+      "accept": {
+        "1": [
+          "200KHz"
+        ],
+        "2": [
+          "180KHz"
+        ]
+      },
+      "answerNote": "原资料答案大小写为 200KHz / 180KHz；规范单位写法为 200kHz / 180kHz（两者自测均判对）。"
+    },
+    {
+      "id": "iot_rev_fb_56",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 56,
+      "passage": "NB-IOT EPS（演进的分组系统）主要由{{1}}、{{2}}和{{3}}三部分组成。",
+      "blanks": {
+        "1": "EPC",
+        "2": "E-UTRAN",
+        "3": "UE"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第56题",
+      "accept": {
+        "1": [
+          "演进分组核心网",
+          "演进分组核心网(EPC)"
+        ],
+        "2": [
+          "基站",
+          "eNodeB",
+          "eNB",
+          "无线接入网"
+        ],
+        "3": [
+          "用户终端",
+          "用户终端(UE)"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_57",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 57,
+      "passage": "LoRa提供了一种基于{{1}}技术的超远距离无线传输方案。",
+      "blanks": {
+        "1": "线性扩频"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第57题",
+      "accept": {
+        "1": [
+          "扩频"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_58",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 58,
+      "passage": "在 LoRa扩频技术中，码片速率与符号速率之间的比值为{{1}}。",
+      "blanks": {
+        "1": "扩频因子"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第58题",
+      "accept": {
+        "1": [
+          "SF"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_59",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 59,
+      "passage": "按照信号特征分类，通信系统分为{{1}}和{{2}}。",
+      "blanks": {
+        "1": "模拟通信系统",
+        "2": "数字通信系统"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第59题"
+    },
+    {
+      "id": "iot_rev_fb_60",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 60,
+      "passage": "按照信号复用方式分类，通信系统可分为频分复用、时分复用、{{1}}和波分复用。",
+      "blanks": {
+        "1": "码分复用"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第60题",
+      "accept": {
+        "1": [
+          "CDM"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_61",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 61,
+      "passage": "ZigBee网络层主要支持{{1}}、{{2}}和{{3}}三种类型的拓扑结构。",
+      "blanks": {
+        "1": "星型结构",
+        "2": "簇-树状结构",
+        "3": "网状结构"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第61题",
+      "accept": {
+        "1": [
+          "星状结构"
+        ],
+        "2": [
+          "树状结构",
+          "簇树状结构"
+        ],
+        "3": [
+          "网状"
+        ]
+      }
+    },
+    {
+      "id": "iot_rev_fb_62",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "题库·复习资料",
+      "number": 62,
+      "passage": "RFID电子标签与读写器之间的耦合方式包括{{1}}和{{2}}两种。",
+      "blanks": {
+        "1": "电感耦合",
+        "2": "电磁反向散射耦合"
+      },
+      "source": "02-物联网通信技术复习资料 · 填空题 第62题"
+    }
+  ]
+}

@@ -1,0 +1,1353 @@
+{
+  "id": "co-arch",
+  "name": "计算机组成原理",
+  "questions": [
+    {
+      "id": "co_01 计算机硬件_pd_1",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 1,
+      "stem": "世界上的第一台电子数字计算机叫 EDVAC。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "01-计算机硬件的小测验.md · 第1题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_2",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 2,
+      "stem": "计算机 ENIAC 中数据表示采用十进制。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "01-计算机硬件的小测验.md · 第2题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_3",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 3,
+      "stem": "计算机 EDVAC 方案中提出了“存储程序”的概念。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "01-计算机硬件的小测验.md · 第3题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_4",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 4,
+      "stem": "现在使用的一般计算机，仍属于冯·诺依曼型计算机。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "01-计算机硬件的小测验.md · 第4题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_5",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 5,
+      "stem": "ALU 是算术运算部件，只能完成算术运算。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "01-计算机硬件的小测验.md · 第5题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_6",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 6,
+      "stem": "半导体存储器称为内存储器或主存储器，简称内存或主存。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "01-计算机硬件的小测验.md · 第6题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_7",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 7,
+      "stem": "磁盘存储器属于内部存储器。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "01-计算机硬件的小测验.md · 第7题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_8",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 8,
+      "stem": "内部存储器是计算机中发号施令的部件，它控制计算机的各部件有条不紊地进行工作。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "01-计算机硬件的小测验.md · 第8题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_9",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 9,
+      "stem": "CPU、内存、硬盘三部分构成主机。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "01-计算机硬件的小测验.md · 第9题"
+    },
+    {
+      "id": "co_01 计算机硬件_pd_10",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "01 计算机硬件",
+      "number": 10,
+      "stem": "外围设备通过适配器部件与主机相连。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "01-计算机硬件的小测验.md · 第10题"
+    },
+    {
+      "id": "co_02 数据格式_pd_1",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 1,
+      "stem": "依据小数点摆放的位置，计算机中常用的数据表示格式有两种格式，那就是定点格式和浮点格式。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "02-数据格式小测验.md · 第1题"
+    },
+    {
+      "id": "co_02 数据格式_pd_2",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 2,
+      "stem": "定点纯整数的小数点位置固定在整个字的最右边，而定点纯小数的小数点位置固定在整个字的最左边。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "02-数据格式小测验.md · 第2题"
+    },
+    {
+      "id": "co_02 数据格式_pd_3",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 3,
+      "stem": "一个 n+1 位字长的定点纯整数，其最大正数为 2ⁿ。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "02-数据格式小测验.md · 第3题"
+    },
+    {
+      "id": "co_02 数据格式_pd_4",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 4,
+      "stem": "浮点数即是小数点的位置可以浮动的数。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "02-数据格式小测验.md · 第4题"
+    },
+    {
+      "id": "co_02 数据格式_pd_6",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 6,
+      "stem": "浮点格式中，小数点和基数都不需要存储。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "02-数据格式小测验.md · 第6题"
+    },
+    {
+      "id": "co_02 数据格式_pd_7",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 7,
+      "stem": "0.110101 × 2¹⁰ 为浮点数的非规格化形式。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "02-数据格式小测验.md · 第7题"
+    },
+    {
+      "id": "co_02 数据格式_pd_8",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 8,
+      "stem": "浮点数表示成规格化形式后，其精度最高。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "02-数据格式小测验.md · 第8题"
+    },
+    {
+      "id": "co_02 数据格式_pd_9",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 9,
+      "stem": "在浮点表示格式中，阶码是定点纯整数，尾数是定点纯小数。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "02-数据格式小测验.md · 第9题"
+    },
+    {
+      "id": "co_02 数据格式_pd_10",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "02 数据格式",
+      "number": 10,
+      "stem": "尾数决定了浮点数的表示范围，而阶码决定了浮点数的表示精度。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "02-数据格式小测验.md · 第10题"
+    },
+    {
+      "id": "co_03 数的机器码_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "03 数的机器码",
+      "number": 1,
+      "stem": "以下说法错误的是（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "一般书写表示的数，称为真值。"
+        },
+        {
+          "letter": "B",
+          "text": "机器中编码表示的数，称为机器数或机器码。"
+        },
+        {
+          "letter": "C",
+          "text": "在原反补三种编码中，用“0”表示正号，用“1”表示负号。"
+        },
+        {
+          "letter": "D",
+          "text": "一个数的原码的各位取反就是其反码。"
+        }
+      ],
+      "answer": "D",
+      "source": "03-数的机器码测验.md · 第1题"
+    },
+    {
+      "id": "co_03 数的机器码_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "03 数的机器码",
+      "number": 2,
+      "stem": "对于以下说法错误的是（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "移码通常用于表示浮点数的阶码和尾数。"
+        },
+        {
+          "letter": "B",
+          "text": "移码的实质是将数轴上的 e 值向轴的正方向移动 2ᵏ 个单位。"
+        },
+        {
+          "letter": "C",
+          "text": "补码的模数值是整个机器字全 1 后再加 1 溢出的值。"
+        },
+        {
+          "letter": "D",
+          "text": "补码表示可以将减法运算转换成加法运算。"
+        }
+      ],
+      "answer": "A",
+      "source": "03-数的机器码测验.md · 第2题"
+    },
+    {
+      "id": "co_04 IEEE754格式_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "04 IEEE754格式",
+      "number": 1,
+      "passage": "在 IEEE754 标准的 32 位格式中，对于分数 −27/64，其规格化浮点存储格式的十六进制形式为 {{1}}。",
+      "blanks": {
+        "1": "BED80000H"
+      },
+      "source": "04-IEEE754格式.md · 第1题",
+      "accept": {
+        "1": [
+          "BED80000"
+        ]
+      }
+    },
+    {
+      "id": "co_04 IEEE754格式_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "04 IEEE754格式",
+      "number": 2,
+      "passage": "在 IEEE754 标准的 32 位格式中，已知某数的规格化浮点存储格式为 42250000H，则其十进制真值为 {{1}}。",
+      "blanks": {
+        "1": "41.25"
+      },
+      "source": "04-IEEE754格式.md · 第2题"
+    },
+    {
+      "id": "co_05 机器码与加减_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "05 机器码与加减",
+      "number": 1,
+      "passage": "（均填写 8 位二进制编码，末尾不加数制符号）\n已知字长 8 位，−35 的原码为 {{1}}、反码为 {{2}}、补码为 {{3}}、移码为 {{4}}。",
+      "blanks": {
+        "1": "10100011",
+        "2": "11011100",
+        "3": "11011101",
+        "4": "01011101"
+      },
+      "source": "05-机器码与加减运算.md · 第1题"
+    },
+    {
+      "id": "co_05 机器码与加减_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "05 机器码与加减",
+      "number": 2,
+      "passage": "（均填写 8 位二进制编码，末尾不加数制符号）\n已知字长 8 位，−128 的补码为 {{1}}、移码为 {{2}}。",
+      "blanks": {
+        "1": "10000000",
+        "2": "00000000"
+      },
+      "source": "05-机器码与加减运算.md · 第2题"
+    },
+    {
+      "id": "co_05 机器码与加减_fb_4",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "05 机器码与加减",
+      "number": 4,
+      "passage": "（均填写 8 位二进制编码，末尾不加数制符号）\n已知字长 8 位，−1 的反码为 {{1}}、补码为 {{2}}、移码为 {{3}}。",
+      "blanks": {
+        "1": "11111110",
+        "2": "11111111",
+        "3": "01111111"
+      },
+      "source": "05-机器码与加减运算.md · 第4题"
+    },
+    {
+      "id": "co_06 补码阵列乘法器_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "06 补码阵列乘法器",
+      "number": 1,
+      "passage": "已知 x = 11011，y = −11111，利用带求补器的 5 位乘 5 位的补码阵列乘法器，计算 x × y。运算过程中均填写二进制，多位要连续写，不要插入任何分隔符。\n1. x 的算前求补器输出为 {{1}}，y 的算前求补器输出为 {{2}}。\n2. 在 5 位乘 5 位带符号的乘法阵列中，第 3 行左数第 3 个 FA 的 5 个输入输出端 ABCDE 对应图 1 所示的位置，ABCDE 对应的 5 个二进制位是 {{3}}。最后一行左数第 2 个 FA 的 5 个输入输出端 ABCDE 对应图 2 所示的位置，ABCDE 对应的 5 个二进制位是 {{4}}。\n3. 5 位乘 5 位不带符号的乘法阵列的输出为 {{5}}。\n4. 算后求补器输出为 {{6}}。",
+      "blanks": {
+        "1": "11011",
+        "2": "11111",
+        "3": "01101",
+        "4": "10101",
+        "5": "1101000101",
+        "6": "0010111011"
+      },
+      "source": "06-带求补器的补码阵列乘法器作业.md · 第1题",
+      "images": [
+        "data/co-arch/06-全加器端口示意图.svg"
+      ]
+    },
+    {
+      "id": "co_06 补码阵列乘法器_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "06 补码阵列乘法器",
+      "number": 2,
+      "passage": "已知 x = −11111，y = −11011，利用带求补器的 5 位乘 5 位的补码阵列乘法器，计算 x × y。运算过程中均填写二进制，多位要连续写，不要插入任何分隔符。\n1. 在 5 位乘 5 位带符号的乘法阵列中，第 4 行左数第 2 个 FA 的 5 个输入输出端 ABCDE 对应图 1 所示的位置，ABCDE 对应的 5 个二进制位是 {{1}}。最后一行左数第 3 个 FA 的 5 个输入输出端 ABCDE 对应图 2 所示的位置，ABCDE 对应的 5 个二进制位是 {{2}}。\n2. 5 位乘 5 位不带符号的乘法阵列的输出为 {{3}}。\n3. 算后求补器输出为 {{4}}。",
+      "blanks": {
+        "1": "00110",
+        "2": "11111",
+        "3": "1101000101",
+        "4": "1101000101"
+      },
+      "source": "06-带求补器的补码阵列乘法器作业.md · 第2题",
+      "images": [
+        "data/co-arch/06-全加器端口示意图.svg"
+      ]
+    },
+    {
+      "id": "co_07 补码加减法器_pd_1",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "07 补码加减法器",
+      "number": 1,
+      "stem": "行波进位又称串行进位，在这种进位方式中，每位全加器的进位输出不影响高一位全加器的进位输出。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "07-补码加法减法器小测验.md · 第1题"
+    },
+    {
+      "id": "co_07 补码加减法器_pd_2",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "07 补码加减法器",
+      "number": 2,
+      "stem": "M 为方式控制线，当 M = 1 时做加法运算、当 M = 0 时做减法运算。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "07-补码加法减法器小测验.md · 第2题"
+    },
+    {
+      "id": "co_07 补码加减法器_pd_3",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "07 补码加减法器",
+      "number": 3,
+      "stem": "n 个全加器 FA 下方是 n 个异或门，其作用是作减法时对 B 的各位取反并末位加 1。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "07-补码加法减法器小测验.md · 第3题"
+    },
+    {
+      "id": "co_07 补码加减法器_pd_4",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "07 补码加减法器",
+      "number": 4,
+      "stem": "图中的补码加法减法器的溢出检测法采用的是单符号位法。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "07-补码加法减法器小测验.md · 第4题",
+      "answerNote": "原题所指的电路图在截图中缺失，保留平台标答。"
+    },
+    {
+      "id": "co_07 补码加减法器_pd_5",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "07 补码加减法器",
+      "number": 5,
+      "stem": "n 位行波进位加法器的延迟时间 tₐ = (2n + 9)T。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "07-补码加法减法器小测验.md · 第5题"
+    },
+    {
+      "id": "co_08 无符号阵列乘法器_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "08 无符号阵列乘法器",
+      "number": 1,
+      "stem": "两个原码表示的数相乘时，乘积的符号是通过两数符号位相（　　）运算得到。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "与"
+        },
+        {
+          "letter": "B",
+          "text": "或"
+        },
+        {
+          "letter": "C",
+          "text": "异或"
+        },
+        {
+          "letter": "D",
+          "text": "同或"
+        }
+      ],
+      "answer": "C",
+      "source": "08-不带符号的阵列乘法器小测验.md · 第1题"
+    },
+    {
+      "id": "co_08 无符号阵列乘法器_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "08 无符号阵列乘法器",
+      "number": 2,
+      "stem": "关于流水式阵列乘法器，以下说法正确的是（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "运算速度慢"
+        },
+        {
+          "letter": "B",
+          "text": "是串行的 1 位乘法方案"
+        },
+        {
+          "letter": "C",
+          "text": "多次执行“加法–移位”操作来实现"
+        },
+        {
+          "letter": "D",
+          "text": "属于并行乘法器"
+        }
+      ],
+      "answer": "D",
+      "source": "08-不带符号的阵列乘法器小测验.md · 第2题"
+    },
+    {
+      "id": "co_08 无符号阵列乘法器_sc_3",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "08 无符号阵列乘法器",
+      "number": 3,
+      "stem": "在 m 位 × n 位不带符号的阵列乘法中的被加数矩阵中，m × n 个被加数 aᵢbⱼ 可以用 m × n 个（　　）门并行地产生。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "与"
+        },
+        {
+          "letter": "B",
+          "text": "或"
+        },
+        {
+          "letter": "C",
+          "text": "非"
+        },
+        {
+          "letter": "D",
+          "text": "异或"
+        }
+      ],
+      "answer": "A",
+      "source": "08-不带符号的阵列乘法器小测验.md · 第3题"
+    },
+    {
+      "id": "co_09 定点除法_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "09 定点除法",
+      "number": 1,
+      "passage": "已知 x = 0.110011，y = 0.111，用 4 位除 4 位的加减交替的阵列除法器求 x ÷ y。请根据运算过程填空（第 2、3 题也基于此题）。填写二进制，连续写，不要插入任何分隔符，商和余数要带小数点。\n第 3 行左数第 2 个 CAS 的 8 个输入输出端 ABCDEFGH 对应图 1 所示位置，ABCDEFGH 对应的 8 个二进制位是 {{1}}。",
+      "blanks": {
+        "1": "10111101"
+      },
+      "source": "09-定点除法运算作业.md · 第1题",
+      "images": [
+        "data/co-arch/09-CAS端口示意图.svg"
+      ]
+    },
+    {
+      "id": "co_09 定点除法_fb_3",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "09 定点除法",
+      "number": 3,
+      "passage": "（续第 1 题：x = 0.110011，y = 0.111）\n最终得到的余数为 {{1}}。",
+      "blanks": {
+        "1": "0.11011"
+      },
+      "source": "09-定点除法运算作业.md · 第3题"
+    },
+    {
+      "id": "co_09 定点除法_fb_6",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "09 定点除法",
+      "number": 6,
+      "passage": "最终得到的余数为 {{1}}。",
+      "blanks": {
+        "1": "0.0000010001"
+      },
+      "source": "09-定点除法运算作业.md · 第6题",
+      "answerNote": "原作业第 4、5 题缺失，本题沿用原题组条件（待补完整题干）。"
+    },
+    {
+      "id": "co_10 浮点运算_fb_1",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "10 浮点运算",
+      "number": 1,
+      "passage": "设浮点数的阶码和尾数均采用补码表示，且位数分别为 5 位和 8 位（均含 2 位符号位），运算器预留位无限制。按照浮点数运算的 5 步骤计算 x + y：\nx = 0.100101 × 2⁻⁰¹¹，  y = (−0.011110) × 2⁻⁰¹⁰\n（所有二进制位连续写，无须分隔符；尾数写 8 位，阶码写 5 位）\n(1) 对阶后，需要对阶的一方的尾数为 {{1}}。\n(2) 尾数相加后，尾数和为 {{2}}。\n(3) 尾数和规格化后为 {{3}}。\n(4) 采用 0 舍 1 入法，最终舍入后的尾数为 {{4}}。\n(5) 阶码为 {{5}}，无溢出。",
+      "blanks": {
+        "1": "00010010",
+        "2": "11110100",
+        "3": "11010010",
+        "4": "11010010",
+        "5": "11100"
+      },
+      "source": "10-浮点运算课后作业.md · 第1题"
+    },
+    {
+      "id": "co_10 浮点运算_fb_2",
+      "type": "freefill",
+      "typeName": "填空题",
+      "kind": "填空题",
+      "chapter": "10 浮点运算",
+      "number": 2,
+      "passage": "题目条件同第 1 题（阶码 5 位、尾数 8 位，均含 2 位符号位，补码表示），计算 x − y：\nx = (−0.010110) × 2⁻¹⁰¹，  y = 0.010110 × 2⁻¹⁰⁰\n(1) 对阶后，需要对阶的一方的尾数为 {{1}}。\n(2) 尾数相减后，尾数差为 {{2}}。\n(3) 尾数差规格化后为 {{3}}。\n(4) 采用 0 舍 1 入法，最终舍入后的尾数为 {{4}}。",
+      "blanks": {
+        "1": "11110101",
+        "2": "11011111",
+        "3": "11011111",
+        "4": "11011111"
+      },
+      "source": "10-浮点运算课后作业.md · 第2题",
+      "answerNote": "原作业第 (5) 空“检查上溢或下溢，阶码为（），无溢出。”答案在截图中未显示，待补。"
+    },
+    {
+      "id": "co_12 Cache存储器_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "12 Cache存储器",
+      "number": 1,
+      "stem": "第 1～3 题基于本题回答。\nCPU 执行一段程序时，cache 完成存取次数为 2420 次，主存完成存取次数为 80 次。已知 cache 存储周期为 40 ns，主存存储周期为 240 ns，cache 的命中率为（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.033"
+        },
+        {
+          "letter": "B",
+          "text": "0.8"
+        },
+        {
+          "letter": "C",
+          "text": "0.968"
+        },
+        {
+          "letter": "D",
+          "text": "0.967"
+        }
+      ],
+      "answer": "",
+      "source": "12-cache存储器作业.md · 第1题",
+      "answerNote": "原作业为“未交”状态，截图未提供参考答案。"
+    },
+    {
+      "id": "co_12 Cache存储器_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "12 Cache存储器",
+      "number": 2,
+      "stem": "cache／主存系统的平均访问时间为（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "50%"
+        },
+        {
+          "letter": "B",
+          "text": "17.1%"
+        },
+        {
+          "letter": "C",
+          "text": "85.8%"
+        },
+        {
+          "letter": "D",
+          "text": "86.2%"
+        }
+      ],
+      "answer": "",
+      "source": "12-cache存储器作业.md · 第2题",
+      "answerNote": "原作业为“未交”状态，截图未提供参考答案。"
+    },
+    {
+      "id": "co_12 Cache存储器_sc_4",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "12 Cache存储器",
+      "number": 4,
+      "stem": "某 C 语言程序段如下：\nfor (i=0; i<=9; i++) {\n    temp=1;\n    for (j=0; j<=1; j++) temp*=a[j];\n    sum+=temp;\n}\n下列关于数组 a 的访问局部性的描述中，正确的是（　　）。\nⅠ 时间局部性　Ⅱ 空间局部性",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ⅰ 有，Ⅱ 有"
+        },
+        {
+          "letter": "B",
+          "text": "Ⅰ 无，Ⅱ 有"
+        },
+        {
+          "letter": "C",
+          "text": "Ⅰ 有，Ⅱ 无"
+        },
+        {
+          "letter": "D",
+          "text": "Ⅰ 无，Ⅱ 无"
+        }
+      ],
+      "answer": "",
+      "source": "12-cache存储器作业.md · 第4题",
+      "answerNote": "原作业未附答案；另内层循环边界字符较小，需对照原图核实。"
+    },
+    {
+      "id": "co_12 Cache存储器_sc_5",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "12 Cache存储器",
+      "number": 5,
+      "stem": "设一个直接相联的 cache 中有 4 个块 L0、L1、L2、L3，现有一程序访问的块号序列是 0、13、12、4、7、10、12、2、10、3，全部访问后，cache 的 L2 块中存放的是（　　）号主存块。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "12"
+        },
+        {
+          "letter": "B",
+          "text": "2"
+        },
+        {
+          "letter": "C",
+          "text": "4"
+        },
+        {
+          "letter": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "",
+      "source": "12-cache存储器作业.md · 第5题",
+      "answerNote": "原作业为“未交”状态，截图未提供参考答案。"
+    },
+    {
+      "id": "co_12 Cache存储器_es_7",
+      "type": "essay",
+      "typeName": "大题",
+      "kind": "综合填空",
+      "chapter": "12 Cache存储器",
+      "number": 7,
+      "title": "Cache 地址划分与三种映射检索",
+      "stem": "本题所有填空均填写十进制数，共 12 个空，标号为（1）～（12）。\n一个直接映射 Cache 由 64 个块构成，主存包含 4096 个块，每块由 128 字组成。\n1. 一个主存地址有（1）位。\n2. 主存地址划分为标记、Cache 块号、块内字号三个字段。块内字号占（2）位，Cache 块号占（3）位，标记占（4）位。\n3. 检索地址 73F2H 单元内容的过程如下。先定位到 Cache 的第（5）行，然后用（6）与 Cache 该行的标记进行比较。如果相同则命中该块，然后用字地址（7）读出所需要的字。如果未命中，则按内存地址访问内存。\n4. 如果改为全相联映射，检索地址 73F2H 单元内容的过程如下。用（8）与 Cache 所有行的标记进行比较。如果有相同的，则命中该块，然后用字地址（9）读出所需要的字。如果未命中，则按内存地址访问内存。\n5. 如果改为组相联映射，每组包含 4 个存储块。检索地址 73F2H 单元内容的过程如下。先定位到 Cache 的第（10）组，然后用（11）与 Cache 该组所有行的标记进行比较。如果有相同的，则命中该块，然后用字地址（12）读出所需要的字。如果未命中，则按内存地址访问内存。",
+      "answer": "",
+      "source": "12-cache存储器作业.md · 第7题",
+      "keyPoints": [
+        "主存地址位数 = log₂(主存块数 × 每块字数) = log₂(4096 × 128) = 19 位",
+        "块内字号占 log₂(128) = 7 位；直接映射 Cache 块号占 log₂(64) = 6 位；标记占 19 − 6 − 7 = 6 位",
+        "将 73F2H 转为 19 位二进制，按对应映射方式切分标记、行/组号与字地址"
+      ],
+      "answerNote": "原作业为“未交”状态，12 个空的平台标准答案待提交后补充。"
+    },
+    {
+      "id": "co_13 教学机指令系统_sc_1",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "13 教学机指令系统",
+      "number": 1,
+      "stem": "TEX-XP-II 教学机指令系统中，IN、OUT 指令默认使用的寄存器是（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "R0"
+        },
+        {
+          "letter": "B",
+          "text": "R1"
+        },
+        {
+          "letter": "C",
+          "text": "R4"
+        },
+        {
+          "letter": "D",
+          "text": "R15"
+        }
+      ],
+      "answer": "A",
+      "source": "13-教学机指令系统.md · 第1题"
+    },
+    {
+      "id": "co_13 教学机指令系统_sc_2",
+      "type": "choice",
+      "typeName": "单选题",
+      "kind": "单选题",
+      "chapter": "13 教学机指令系统",
+      "number": 2,
+      "stem": "TEX-XP-II 教学机指令系统中，MVRR R1,R2 指令对应机器指令是（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "原码"
+        },
+        {
+          "letter": "B",
+          "text": "反码"
+        },
+        {
+          "letter": "C",
+          "text": "补码"
+        },
+        {
+          "letter": "D",
+          "text": "移码"
+        }
+      ],
+      "answer": "C",
+      "source": "13-教学机指令系统.md · 第2题"
+    },
+    {
+      "id": "co_13 教学机指令系统_mc_4",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "13 教学机指令系统",
+      "number": 4,
+      "stem": "TEX-XP-II 教学机基本指令系统中，双字长指令包括（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "JMPA"
+        },
+        {
+          "letter": "B",
+          "text": "MVRD"
+        },
+        {
+          "letter": "C",
+          "text": "CALA"
+        },
+        {
+          "letter": "D",
+          "text": "MVRR"
+        }
+      ],
+      "answer": "ABC",
+      "source": "13-教学机指令系统.md · 第4题"
+    },
+    {
+      "id": "co_13 教学机指令系统_mc_5",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "13 教学机指令系统",
+      "number": 5,
+      "stem": "TEX-XP-II 教学机基本指令系统中，控制转移类指令包括（　　）。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "LDPC"
+        },
+        {
+          "letter": "B",
+          "text": "CALA"
+        },
+        {
+          "letter": "C",
+          "text": "JRC"
+        },
+        {
+          "letter": "D",
+          "text": "JRNZ"
+        }
+      ],
+      "answer": "ABCD",
+      "source": "13-教学机指令系统.md · 第5题"
+    },
+    {
+      "id": "co_13 教学机指令系统_mc_6",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "13 教学机指令系统",
+      "number": 6,
+      "stem": "TEX-XP-II 教学机基本指令系统中，（　　）指令可以实现访存？",
+      "options": [
+        {
+          "letter": "A",
+          "text": "LDRR"
+        },
+        {
+          "letter": "B",
+          "text": "STRR"
+        },
+        {
+          "letter": "C",
+          "text": "LDPC"
+        },
+        {
+          "letter": "D",
+          "text": "MVRR"
+        }
+      ],
+      "answer": "ABC",
+      "source": "13-教学机指令系统.md · 第6题"
+    },
+    {
+      "id": "co_13 教学机指令系统_mc_7",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "13 教学机指令系统",
+      "number": 7,
+      "stem": "TEX-XP-II 教学机基本指令系统中，（　　）指令可以访问 I/O 接口？",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IN"
+        },
+        {
+          "letter": "B",
+          "text": "OUT"
+        },
+        {
+          "letter": "C",
+          "text": "PUSH"
+        },
+        {
+          "letter": "D",
+          "text": "POP"
+        }
+      ],
+      "answer": "AB",
+      "source": "13-教学机指令系统.md · 第7题"
+    },
+    {
+      "id": "co_13 教学机指令系统_mc_8",
+      "type": "choice",
+      "typeName": "多选题",
+      "kind": "多选题",
+      "chapter": "13 教学机指令系统",
+      "number": 8,
+      "stem": "TEX-XP-II 教学机基本指令系统中，用到了（　　）寻址方式。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "立即数寻址"
+        },
+        {
+          "letter": "B",
+          "text": "寄存器寻址"
+        },
+        {
+          "letter": "C",
+          "text": "寄存器间接寻址"
+        },
+        {
+          "letter": "D",
+          "text": "间接寻址"
+        }
+      ],
+      "answer": "ABC",
+      "source": "13-教学机指令系统.md · 第8题"
+    },
+    {
+      "id": "co_14 指令周期_es_1",
+      "type": "essay",
+      "typeName": "大题",
+      "kind": "排序题",
+      "chapter": "14 指令周期",
+      "number": 1,
+      "title": "双总线数据通路执行周期微操作排序",
+      "stem": "下图所示为双总线结构机器的数据通路，IR 为指令寄存器，PC 为程序计数器（具有自增功能），M 为主存（受 R/W 信号控制），它既存放指令又存放数据，AR 为地址寄存器，DR 为数据缓冲寄存器。ALU 由加、减控制信号决定完成何种操作，控制信号 G 控制的是一个门电路，它相当于两条总线之间的桥。另外，线上标注有小圈表示有控制信号。例如 Yᵢ 表示 Y 寄存器的输入控制信号，R₀ₒ 为寄存器 R0 的输出控制信号，未标字符的线为直通线，不受控制。\n\n已知减法指令 SUB (R2), R0，其含义是将寄存器 R0 的值减去 R2 的内容所指主存单元中的值，将结果存入 R0。取指阶段为 PC → AR、M → DR、DR → IR。\n请给出其执行周期中 CPU 周期的排列顺序（要求先取源操作数）：\nA. DR → X\nB. R2 → AR\nC. M → DR\nD. R0 → Y\nE. Y − X → R0",
+      "answer": "正确答案：BCADE\n\n执行顺序：\n1. B: R2 → AR（源操作数地址送地址寄存器）\n2. C: M → DR（从主存读出源操作数至 DR）\n3. A: DR → X（将源操作数送入 ALU 输入暂存器 X）\n4. D: R0 → Y（将目的操作数 R0 送入 Y）\n5. E: Y − X → R0（ALU 做减法并写回 R0）",
+      "source": "14-指令周期.md · 第1题",
+      "keyPoints": [
+        "先取源操作数：R2 → AR (B) → M → DR (C) → DR → X (A)",
+        "再送目的操作数：R0 → Y (D)",
+        "最后执行减法并回写：Y − X → R0 (E)"
+      ],
+      "answerNote": "原题数据通路图与原始流程图待补。"
+    },
+    {
+      "id": "co_15 层次结构与性能_pd_1",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "15 层次结构与性能",
+      "number": 1,
+      "stem": "一般机器级，也称为机器语言级，属于计算机系统的第一级。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "15-层次结构与性能指标.md · 第1题"
+    },
+    {
+      "id": "co_15 层次结构与性能_pd_2",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "15 层次结构与性能",
+      "number": 2,
+      "stem": "计算机系统的第 1 级到第 3 级编写程序采用的语言，基本是二进制数字化语言，机器执行和解释容易。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "15-层次结构与性能指标.md · 第2题"
+    },
+    {
+      "id": "co_15 层次结构与性能_pd_3",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "15 层次结构与性能",
+      "number": 3,
+      "stem": "随着大规模集成电路和计算机系统结构的发展，实体硬件机的功能范围在不断扩大。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "source": "15-层次结构与性能指标.md · 第3题"
+    },
+    {
+      "id": "co_15 层次结构与性能_pd_4",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "15 层次结构与性能",
+      "number": 4,
+      "stem": "CPI 表示每条指令的位数。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "15-层次结构与性能指标.md · 第4题"
+    },
+    {
+      "id": "co_15 层次结构与性能_pd_5",
+      "type": "choice",
+      "typeName": "判断题",
+      "kind": "判断题",
+      "chapter": "15 层次结构与性能",
+      "number": 5,
+      "stem": "FLOPS 表示平均每秒执行多少百万条定点指令数。",
+      "options": [
+        {
+          "letter": "A",
+          "text": "对"
+        },
+        {
+          "letter": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "source": "15-层次结构与性能指标.md · 第5题"
+    },
+    {
+      "id": "co_16 指令扩展实验_es_1",
+      "type": "essay",
+      "typeName": "大题",
+      "kind": "设计题",
+      "chapter": "16 指令扩展实验",
+      "number": 1,
+      "title": "指令一：ADD4 DR, SR（两寄存器相加后再除以 4，28H）",
+      "stem": "对应实验四《指令扩展实验》（TEC-XP-Ⅱ 教学机）。\n本人（同组较小号，末 2 位 12）：12 mod 6 = 0 → 扩展“2 个寄存器相加后再除以 4”。\n请给出指令格式、寻址方式、微程序设计、32 位微指令编码及验证数据。",
+      "answer": "1. 指令功能与格式\n• 功能：(DR + SR) / 4 → DR，SR 不变（寄存器寻址）。\n• 格式：00101000 DR SR（操作码 28H，机器码 28XYH）。\n• 硬件前提：TEC_new 逻辑右移固定驱动 ram15 = 0，按无符号 16 位不溢出加法 + 两次逻辑右移实现（3 个执行微步）。\n\n2. 微程序设计（共 3 步，不含取指）\n• 33H：DR + SR → DR（置 C、Z 标志，顺序执行）\n• 34H：DR / 2 → DR（逻辑右移 1 位，顺序执行）\n• 35H：DR / 2 → DR（再逻辑右移 1 位，返回取指 01H）\n\n3. 关键字段\n• 33H：I8~I0 = 011_000_001（R=A=SR, S=B=DR, F=R+S→B），flg=001 置 C/Z，CI=1110, _CC=1。\n• 34H/35H：I8~I0 = 101_000_011（R=0, S=B=DR, F/2→B），I7=0 自动使 ram15=0，flg=101 右移出位进 C；35H 用 nadr=000001, CI=0011, _CC=0 返回 01H。\n\n4. 验证数据（ADD4 R2, R1，机器码 2821H）\n• 初值：R1(SR)=000CH（12），R2(DR)=203BH。\n• 33H 后：R2=2047H（C=0）；34H 后：R2=1023H（C=1）；35H 后：R2=0811H（C=1），R1 仍为 000CH。",
+      "source": "16-指令扩展实验设计作业.md · 第1题",
+      "keyPoints": [
+        "操作码 28H（机器码 28XYH），寄存器寻址，映射微入口 33H",
+        "3 步微程序：33H 做 DR+SR→DR；34H、35H 两次逻辑右移实现除以 4",
+        "35H 通过 nadr=000001、CI=0011、_CC=0 返回取指 01H",
+        "验证：R1=000CH, R2=203BH → 2047H → 1023H → 0811H"
+      ],
+      "diagram": "\" 控制存储器 TRUTH_TABLE\n[1,1,0,0,1,1]->[0,0,0,0,0,0, 1,1,1,0, 1, 0,0, 0,1,1, 0,0,0, 0,0,1, 0,0, 1,0,0, 0,0,1, 0,0]; \"ADD4 Step1: DR+SR->DR\n[1,1,0,1,0,0]->[0,0,0,0,0,0, 1,1,1,0, 1, 0,0, 1,0,1, 0,0,0, 0,1,1, 0,0, 1,0,0, 1,0,1, 0,0]; \"ADD4 Step2: DR/2->DR\n[1,1,0,1,0,1]->[0,0,0,0,0,1, 0,0,1,1, 0, 0,0, 1,0,1, 0,0,0, 0,1,1, 0,0, 1,0,0, 1,0,1, 0,0]; \"ADD4 Step3: DR/2->DR\n\" MAPROM\n[0,0,1,0,1,0,0,0]->[1,1,0,0,1,1]; \"ADD4 28H -> 33H",
+      "answerNote": "已完成纸面设计稿，待第 13 周在 TEC-XP-Ⅱ 实验箱烧写验证。"
+    },
+    {
+      "id": "co_16 指令扩展实验_es_2",
+      "type": "essay",
+      "typeName": "大题",
+      "kind": "设计题",
+      "chapter": "16 指令扩展实验",
+      "number": 2,
+      "title": "指令二：POPADD DR（栈顶元素出栈与 DR 相加，29H）",
+      "stem": "对应实验四《指令扩展实验》（TEC-XP-Ⅱ 教学机）。\n同组成员（同组较大号，末 2 位 21）：21 mod 7 = 0 → 扩展“栈顶元素出栈与 DR 相加”。\n请给出指令格式、寻址方式、微程序设计、32 位微指令编码及验证数据。",
+      "answer": "1. 指令功能与格式\n• 功能：弹出栈顶 MEM[SP]（SP 为专用寄存器 R4），与 DR 相加写回 DR，同时 SP ← SP + 1。\n• 格式：00101001 DR 0000（操作码 29H，机器码 29X0H），涉及堆栈（SP 间接）寻址 + 寄存器寻址。\n\n2. 微程序设计（共 3 步，不含取指）\n• 36H：SP → AR, SP + 1 → SP（原栈顶指针送 AR，同时 SP 自增 1 完成退栈）\n• 37H：DR → Q（Am2901 外部 D 口仅能与 A/Q 相加，借 Q 暂存原 DR）\n• 38H：MEM(AR) + Q → DR（读栈顶与 Q 相加写回 DR，置 C/Z，返回取指 01H）\n\n3. 关键字段\n• 36H：A_,B_=01 选 R4(SP)，c0=1, I8~I0=010_000_011（F=SP+1→R4），Y=A 经 aluoe=0 送 DB，ar_ce=1 锁入 AR。\n• 37H：I8~I0=000_000_011（DR→Q），aluoe=1，ar_ce=0 保持 AR。\n• 38H：aluoe=1 避免总线冲突，ar_AB=1，M_IO/REQ/WE=001 读 MEM(AR) 到 DB/D 口，I8~I0=011_000_110 完成 D+Q→DR 并返回 01H。\n\n4. 验证数据（POPADD R2，机器码 2920H）\n• 保留监控程序原 SP0：先 MVRD R1,000C; PUSH R1; MVRD R2,203B; E 2005 写入 2920; RET。\n• 执行后：SP 恢复 SP0（RET 正常返回），R2 = 2047H（000CH + 203BH），R1 = 000CH。",
+      "source": "16-指令扩展实验设计作业.md · 第2题",
+      "keyPoints": [
+        "操作码 29H（机器码 29X0H），堆栈间接 + 寄存器寻址，映射微入口 36H",
+        "Am2901 外部 D 口无法直加 B 口 DR，必须先借 Q 暂存 DR（37H）",
+        "36H 退栈与送 AR 并行；38H 需 aluoe=1、ar_AB=1 避免总线冲突并读内存",
+        "验证不覆盖原 SP0，确保末尾 RET 返回监控提示符，R2: 203BH → 2047H"
+      ],
+      "diagram": "\" 控制存储器 TRUTH_TABLE\n[1,1,0,1,1,0]->[0,0,0,0,0,0, 1,1,1,0, 1, 0,1, 0,1,0, 0,0,0, 0,1,1, 0,1, 1,0,0, 0,0,0, 1,0]; \"POPADD Step1: SP->AR,SP+1->SP\n[1,1,0,1,1,1]->[0,0,0,0,0,0, 1,1,1,0, 1, 1,0, 0,0,0, 0,0,0, 0,1,1, 0,0, 1,0,0, 0,0,0, 0,0]; \"POPADD Step2: DR->Q\n[1,1,1,0,0,0]->[0,0,0,0,0,1, 0,0,1,1, 0, 1,0, 0,1,1, 0,0,0, 1,1,0, 0,0, 0,0,1, 0,0,1, 0,1]; \"POPADD Step3: MEM(AR)+Q->DR\n\" MAPROM\n[0,0,1,0,1,0,0,1]->[1,1,0,1,1,0]; \"POPADD 29H -> 36H",
+      "answerNote": "已完成纸面设计稿，待第 13 周在 TEC-XP-Ⅱ 实验箱烧写验证。"
+    }
+  ]
+}
