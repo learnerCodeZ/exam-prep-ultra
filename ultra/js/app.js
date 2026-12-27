@@ -3,9 +3,11 @@
 // npoint 题库地址（M5 部署时填入真实 URL；为空则直接用 default.json）
 const NPOINT_URL = '';
 
+const FALLBACK_DEFAULT_BANK_ID = 'python-programming';
+
 // 内置题库（随仓库发布的 data/ JSON）
 const BUILTIN_BANKS = {
-  'python-programming': { name: 'Python 程序设计（默认）', path: 'data/python-programming.json', icon: '🐍' },
+  'python-programming': { name: 'Python 程序设计', path: 'data/python-programming.json', icon: '🐍' },
   wsn: { name: '无线传感器网络', path: 'data/wsn.json', icon: '📡' },
   'iot-comm': { name: '物联网通信技术', path: 'data/iot-comm.json', icon: '📶' },
   'co-arch': { name: '计算机组成原理', path: 'data/co-arch.json', icon: '💻' },
@@ -17,12 +19,21 @@ const builtinCounts = {};
 const LS = {
   banks: 'ultra_banks',          // 用户导入的题库列表
   activeBank: 'ultra_activeBank', // 当前题库 id
+  defaultBank: 'ultra_defaultBank', // 用户设置的默认题库 id
   cacheBank: (id) => 'ultra_bankCache_' + id, // npoint 题库缓存
   apiBankCache: (id) => 'ultra_apiBank_' + id, // API 题库题目缓存
   wrong: (id) => 'ultra_wrong_' + id,
   right: (id) => 'ultra_right_' + id,
   fav: (id) => 'ultra_fav_' + id,
+  priority: (id) => 'ultra_priority_' + id,
   answers: (id) => 'ultra_answers_' + id,
+};
+
+// 复习优先级档位（3 档：低 / 中 / 高）
+const PRIORITY_META = {
+  1: { label: '低', name: '低优先级', stars: '★' },
+  2: { label: '中', name: '中优先级', stars: '★★' },
+  3: { label: '高', name: '高优先级', stars: '★★★' },
 };
 
 // API 题库元数据缓存（登录后从 /api/banks 拉取）
@@ -32,6 +43,7 @@ let state = {
   mode: 'practice',
   typeName: '',    // 当前选中的题型名称
   chapter: 'all',  // 当前选中的章节
+  priorityFilter: 'all', // 优先级筛选: 'all' | '3' | '2' | '1' | '0'
   search: '',      // 关键词搜索过滤
   idx: 0,
   selected: null,
@@ -49,12 +61,13 @@ let state = {
   wrong: {},
   right: {},
   fav: {},
+  priority: {},
   editedAnswers: {},
   user: null,        // 当前登录用户 {id, email, nickname, role}
 };
 
 // ---------- 题库加载 ----------
-async function loadBank(bankId) {
+async function loadBank(bankId, { silent = false } = {}) {
   let bank = null;
   if (BUILTIN_BANKS[bankId]) {
     bank = await loadBuiltinBank(bankId);
@@ -87,8 +100,8 @@ async function loadBank(bankId) {
           } catch (e) {
             console.warn('API 题库加载失败:', e.message);
             if (!bank) {
-              alert('题库加载失败：' + bankId);
-              return;
+              if (!silent) alert('题库加载失败：' + bankId);
+              return false;
             }
           }
         }
@@ -101,8 +114,8 @@ async function loadBank(bankId) {
     }
   }
   if (!bank) {
-    alert('题库加载失败：' + bankId);
-    return;
+    if (!silent) alert('题库加载失败：' + bankId);
+    return false;
   }
   state.bank = bank;
   state.questions = bank.questions;
@@ -110,12 +123,14 @@ async function loadBank(bankId) {
   state.wrong = JSON.parse(localStorage.getItem(LS.wrong(bank.id)) || '{}');
   state.right = JSON.parse(localStorage.getItem(LS.right(bank.id)) || '{}');
   state.fav = JSON.parse(localStorage.getItem(LS.fav(bank.id)) || '{}');
+  state.priority = sanitizePriorityMap(JSON.parse(localStorage.getItem(LS.priority(bank.id)) || '{}'));
   state.editedAnswers = JSON.parse(localStorage.getItem(LS.answers(bank.id)) || '{}');
 
   // 选择该题库第一个可用题型，切换题库时清空搜索和自测模式
   const firstTypeName = getTypeNames()[0] || '';
   state.typeName = firstTypeName;
   state.chapter = 'all';
+  state.priorityFilter = 'all';
   state.mode = 'practice';
   document.querySelectorAll('.mode-tab').forEach(el => {
     el.classList.toggle('active', el.dataset.mode === 'practice');
@@ -130,6 +145,7 @@ async function loadBank(bankId) {
   renderBankSelect();
   updateHeader();
   updateStats();
+  return true;
 }
 
 async function loadBuiltinBank(id) {
@@ -164,7 +180,10 @@ async function loadBuiltinBank(id) {
         if (id === 'default') migrateBankStorage(bank.id, id);
         bank.id = id;
       }
-      bank.name = bank.name || meta.name;
+      const rawName = typeof bank.name === 'string'
+        ? bank.name.replace(/（默认）|\(默认\)/g, '').trim()
+        : '';
+      bank.name = rawName || meta.name;
       return bank;
     }
   } catch (e) {
@@ -179,7 +198,7 @@ async function loadBuiltinBank(id) {
 }
 
 function migrateBankStorage(oldId, newId) {
-  for (const k of ['wrong', 'right', 'fav', 'answers']) {
+  for (const k of ['wrong', 'right', 'fav', 'answers', 'priority']) {
     const oldKey = LS[k](oldId);
     const newKey = LS[k](newId);
     if (!localStorage.getItem(newKey) && localStorage.getItem(oldKey)) {
@@ -207,20 +226,71 @@ function deleteBank(bankId) {
   localStorage.removeItem(LS.wrong(bankId));
   localStorage.removeItem(LS.right(bankId));
   localStorage.removeItem(LS.fav(bankId));
+  localStorage.removeItem(LS.priority(bankId));
+  if (getConfiguredDefaultBankId() === String(bankId)) {
+    localStorage.removeItem(LS.defaultBank);
+  }
+}
+
+function hasBankById(bankId) {
+  const id = String(bankId || '');
+  if (!id) return false;
+  if (BUILTIN_BANKS[id]) return true;
+  if (getUserBanks().some(b => String(b.id) === id)) return true;
+  if (state.user && (apiBanks.some(ab => String(ab.id) === id) || localStorage.getItem(LS.apiBankCache(id)))) return true;
+  if (localStorage.getItem(LS.cacheBank(id))) return true;
+  return false;
+}
+
+function getConfiguredDefaultBankId() {
+  return localStorage.getItem(LS.defaultBank) || '';
+}
+
+function getEffectiveDefaultBankId() {
+  const saved = getConfiguredDefaultBankId();
+  if (saved && hasBankById(saved)) return saved;
+  return FALLBACK_DEFAULT_BANK_ID;
+}
+
+function getBankDisplayName(bankId) {
+  const id = String(bankId || '');
+  if (BUILTIN_BANKS[id]) return BUILTIN_BANKS[id].name;
+  const userBank = getUserBanks().find(b => String(b.id) === id);
+  if (userBank && userBank.name) return userBank.name;
+  const apiMeta = apiBanks.find(ab => String(ab.id) === id);
+  if (apiMeta && apiMeta.name) return apiMeta.name;
+  if (state.bank && String(state.bank.id) === id && state.bank.name) return state.bank.name;
+  const cached = localStorage.getItem(LS.apiBankCache(id)) || localStorage.getItem(LS.cacheBank(id));
+  if (cached) {
+    try {
+      const parsed = JSON.parse(cached);
+      if (parsed && parsed.name) return parsed.name;
+    } catch (e) {}
+  }
+  return id;
+}
+
+function setDefaultBank(bankId) {
+  const id = String(bankId || '');
+  if (!id || !hasBankById(id)) return;
+  localStorage.setItem(LS.defaultBank, id);
+  renderBankSelect();
+  updateHeader();
 }
 
 function renderBankSelect() {
   const container = document.getElementById('sidebarBanks');
   const banks = getUserBanks();
-  const activeId = state.bank ? state.bank.id : 'default';
+  const defaultId = getEffectiveDefaultBankId();
+  const activeId = state.bank ? String(state.bank.id) : defaultId;
   let html = '';
   for (const id of Object.keys(BUILTIN_BANKS)) {
     const meta = BUILTIN_BANKS[id];
     const count = activeId === id ? state.questions.length : (builtinCounts[id] ?? null);
-    html += renderBankItem(id, meta.name, count, activeId === id, false);
+    html += renderBankItem(id, meta.name, count, activeId === id, false, id === defaultId);
   }
   for (const b of banks) {
-    html += renderBankItem(b.id, b.name, b.questions ? b.questions.length : 0, activeId === b.id, true);
+    html += renderBankItem(b.id, b.name, b.questions ? b.questions.length : 0, activeId === String(b.id), true, String(b.id) === defaultId);
   }
   // 合并 API 题库（服务端的，未在本地导入的）
   if (state.user && apiBanks.length > 0) {
@@ -230,10 +300,22 @@ function renderBankSelect() {
       const cached = localStorage.getItem(LS.apiBankCache(ab.id));
       let count = 0;
       if (cached) { try { count = JSON.parse(cached).questions.length || 0; } catch(e) {} }
-      html += renderBankItem(String(ab.id), ab.name, count, activeId === String(ab.id), false);
+      html += renderBankItem(String(ab.id), ab.name, count, activeId === String(ab.id), false, String(ab.id) === defaultId);
     }
   }
   container.innerHTML = html;
+
+  const defaultBar = document.getElementById('sidebarDefaultBar');
+  if (defaultBar) {
+    const defaultName = getBankDisplayName(defaultId);
+    const canSetCurrent = state.bank && String(state.bank.id) !== defaultId;
+    defaultBar.innerHTML = `
+      <div class="sidebar-default-name">默认题库：<b>${escapeHtml(defaultName)}</b></div>
+      ${canSetCurrent
+        ? `<button type="button" class="sidebar-set-default-btn" onclick="setDefaultBank('${escapeHtml(String(state.bank.id))}')">将当前题库设为默认</button>`
+        : '<span class="sidebar-is-default-tip">✓ 当前即为默认</span>'}`;
+  }
+
   // 侧栏底部统计
   const stats = document.getElementById('sidebarStats');
   if (stats) {
@@ -253,21 +335,27 @@ async function loadApiBanks() {
   }
 }
 
-function renderBankItem(id, name, count, isActive, deletable) {
+function renderBankItem(id, name, count, isActive, deletable, isDefault = false) {
+  const safeId = escapeHtml(String(id));
   const builtinMeta = BUILTIN_BANKS[id];
   const iconChar = isActive ? '📖' : ((builtinMeta && builtinMeta.icon) || (id === 'default' ? '📚' : '📘'));
   const canRename = id !== 'default' && !builtinMeta;
   const canAppend = !builtinMeta || id === 'default';
   const countText = count == null ? '内置题库' : `${count} 题`;
-  return `<div class="sidebar-bank-item ${isActive?'active':''}" onclick="switchBank('${id}')">
+  const pinSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
+  const defaultBtnHtml = isDefault
+    ? ''
+    : `<button type="button" class="bank-default-btn" onclick="event.stopPropagation();setDefaultBank('${safeId}')" title="设为默认题库" aria-label="设为默认题库">${pinSvg}</button>`;
+  return `<div class="sidebar-bank-item ${isActive?'active':''}" onclick="switchBank('${safeId}')">
     <div class="bank-icon">${iconChar}</div>
     <div class="bank-info">
-      <div class="bank-name">${escapeHtml(name)}</div>
+      <div class="bank-name"><span class="bank-name-text">${escapeHtml(name)}</span>${isDefault ? '<span class="bank-default-badge">默认</span>' : ''}</div>
       <div class="bank-count">${countText}</div>
     </div>
-    ${canRename ? `<button class="bank-rename" onclick="event.stopPropagation();startRename('${id}','${escapeHtml(name)}')" title="重命名">✎</button>` : ''}
-    ${canAppend ? `<button class="bank-append" onclick="event.stopPropagation();openAppend('${id}')" title="追加题目">+</button>` : ''}
-    ${deletable ? `<button class="bank-del" onclick="event.stopPropagation();deleteBankUI('${id}')">✕</button>` : ''}
+    ${defaultBtnHtml}
+    ${canRename ? `<button class="bank-rename" onclick="event.stopPropagation();startRename('${safeId}','${escapeHtml(name)}')" title="重命名">✎</button>` : ''}
+    ${canAppend ? `<button class="bank-append" onclick="event.stopPropagation();openAppend('${safeId}')" title="追加题目">+</button>` : ''}
+    ${deletable ? `<button class="bank-del" onclick="event.stopPropagation();deleteBankUI('${safeId}')">✕</button>` : ''}
   </div>`;
 }
 
@@ -352,7 +440,7 @@ function switchChapter(ch) {
 
 function updateHeader() {
   const total = state.questions.length;
-  const bankName = state.bank ? state.bank.name : '大学英语4（默认）';
+  const bankName = state.bank ? state.bank.name : '加载中...';
   if (state.chapter !== 'all') {
     const n = getChapterQuestions().length;
     document.getElementById('hdrSub').textContent = `${bankName} · ${state.chapter} · 共 ${n} 题`;
@@ -368,10 +456,146 @@ function renderTabs() {
   for (const tn of getTypeNames()) {
     const items = scope.filter(q => (q.typeName || '未分类') === tn);
     if (items.length === 0) continue;
-    html += `<div class="tab ${tn === state.typeName ? 'active' : ''}" data-type="${escapeHtml(tn)}" onclick="switchType('${escapeHtml(tn)}')">
-      ${escapeHtml(tn)}<span class="count">${items.length}题</span></div>`;
+    const prioCount = items.filter(q => getPriority(q.id) > 0).length;
+    const countHtml = state.mode === 'priority'
+      ? `★${prioCount} / ${items.length}题`
+      : `${items.length}题${prioCount > 0 ? ` · <em class="tab-prio">★${prioCount}</em>` : ''}`;
+    const emptyPrioCls = (state.mode === 'priority' && prioCount === 0) ? ' tab-empty-prio' : '';
+    html += `<div class="tab ${tn === state.typeName ? 'active' : ''}${emptyPrioCls}" data-type="${escapeHtml(tn)}" onclick="switchType('${escapeHtml(tn)}')">
+      ${escapeHtml(tn)}<span class="count">${countHtml}</span></div>`;
   }
   tabs.innerHTML = html;
+}
+
+// ---------- 复习优先级 ----------
+function normalizePriority(val) {
+  const n = Number(val);
+  return (n === 1 || n === 2 || n === 3) ? n : 0;
+}
+
+function sanitizePriorityMap(raw) {
+  const out = {};
+  if (raw && typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw)) {
+      const n = normalizePriority(v);
+      if (n > 0) out[k] = n;
+    }
+  }
+  return out;
+}
+
+function getPriority(qId) {
+  return qId != null ? normalizePriority(state.priority[qId]) : 0;
+}
+
+function renderPriorityPicker(q) {
+  const level = q ? getPriority(q.id) : 0;
+  const meta = PRIORITY_META[level];
+  const starsHtml = [1, 2, 3].map(n => {
+    const filled = n <= level;
+    const m = PRIORITY_META[n];
+    const tip = level === n
+      ? `当前：${m.name}（再次点击取消）`
+      : `设为${m.name}（${m.stars}）`;
+    return `<button type="button" class="prio-star${filled ? ' filled' : ''}" data-star="${n}" aria-label="${m.name}" aria-pressed="${level === n}" title="${tip}" onclick="setPriority(${n})">${filled ? '★' : '☆'}</button>`;
+  }).join('');
+  return `<div class="priority-picker level-${level}" id="priorityPicker" data-level="${level}" role="group" aria-label="复习优先级">
+    <span class="priority-label">复习</span>
+    <span class="priority-stars">${starsHtml}</span>
+    <span class="priority-badge">${meta ? meta.label : '未标'}</span>
+  </div>`;
+}
+
+function updatePriorityWidget(q) {
+  const el = document.getElementById('priorityPicker');
+  if (el) el.outerHTML = renderPriorityPicker(q);
+}
+
+function setPriority(level) {
+  const q = state.list[state.idx];
+  if (!q) return;
+  const target = normalizePriority(level);
+  const cur = getPriority(q.id);
+  if (target === 0 || target === cur) delete state.priority[q.id];
+  else state.priority[q.id] = target;
+  saveState();
+  updatePriorityWidget(q);
+  updateStats();
+  renderPriorityBar();
+  renderTabs();
+}
+
+function cyclePriority() {
+  const q = state.list[state.idx];
+  if (!q) return;
+  const next = (getPriority(q.id) + 1) % 4;
+  setPriority(next);
+}
+
+function getPriorityBarBaseList() {
+  let arr = getChapterQuestions().filter(q => (q.typeName || '未分类') === state.typeName);
+  if (state.mode === 'wrong') {
+    arr = arr.filter(q => state.wrong[q.id]);
+  } else if (state.mode === 'fav') {
+    arr = arr.filter(q => state.fav[q.id]);
+  } else if (state.mode === 'priority') {
+    arr = arr.filter(q => getPriority(q.id) > 0);
+  }
+  if (state.search) {
+    arr = arr.filter(q => matchesSearch(q, state.search));
+  }
+  return arr;
+}
+
+function renderPriorityBar(baseArr) {
+  const bar = document.getElementById('priorityBar');
+  if (!bar) return;
+  const arr = baseArr || getPriorityBarBaseList();
+  let c3 = 0, c2 = 0, c1 = 0, c0 = 0;
+  for (const q of arr) {
+    const p = getPriority(q.id);
+    if (p === 3) c3++;
+    else if (p === 2) c2++;
+    else if (p === 1) c1++;
+    else c0++;
+  }
+  const chips = [
+    { val: 'all', cls: '', label: state.mode === 'priority' ? '全部已标' : '全部', count: arr.length },
+    { val: '3', cls: 'prio-3', label: '★★★ 高', count: c3 },
+    { val: '2', cls: 'prio-2', label: '★★ 中', count: c2 },
+    { val: '1', cls: 'prio-1', label: '★ 低', count: c1 },
+  ];
+  if (state.mode !== 'priority') {
+    chips.push({ val: '0', cls: 'prio-0', label: '未标', count: c0 });
+  }
+  bar.innerHTML = `<span class="priority-bar-label">优先级</span>` + chips.map(ch =>
+    `<button type="button" class="prio-chip ${ch.cls} ${state.priorityFilter === ch.val ? 'active' : ''}" onclick="setPriorityFilter('${ch.val}')">${ch.label}<span class="count">${ch.count}</span></button>`
+  ).join('');
+}
+
+function setPriorityFilter(val) {
+  state.priorityFilter = String(val);
+  buildList();
+}
+
+function clearPriorityFilter() {
+  state.priorityFilter = 'all';
+  buildList();
+}
+
+function jumpToPriorityMatch() {
+  const want = state.priorityFilter !== 'all' ? Number(state.priorityFilter) : null;
+  const matched = state.questions.find(q => {
+    const p = getPriority(q.id);
+    return want != null ? p === want : p > 0;
+  });
+  if (!matched) return;
+  state.chapter = 'all';
+  state.typeName = matched.typeName || '未分类';
+  renderChapters();
+  renderTabs();
+  buildList();
+  updateHeader();
 }
 
 function resetQuestionUIState() {
@@ -442,6 +666,7 @@ function jumpToSearchMatch() {
   const matched = state.questions.find(q => matchesSearch(q, state.search));
   if (!matched) return;
   state.chapter = 'all';
+  state.priorityFilter = 'all';
   state.mode = 'practice';
   state.typeName = matched.typeName || '未分类';
   document.querySelectorAll('.mode-tab').forEach(el => {
@@ -454,17 +679,19 @@ function jumpToSearchMatch() {
 }
 
 function buildList() {
-  let arr = getChapterQuestions().filter(q => (q.typeName || '未分类') === state.typeName);
-  if (state.mode === 'wrong') {
-    arr = arr.filter(q => state.wrong[q.id]);
-  } else if (state.mode === 'fav') {
-    arr = arr.filter(q => state.fav[q.id]);
-  }
-  if (state.search) {
-    arr = arr.filter(q => matchesSearch(q, state.search));
+  let arr = getPriorityBarBaseList();
+  renderPriorityBar(arr);
+  if (state.priorityFilter !== 'all') {
+    const want = Number(state.priorityFilter);
+    arr = arr.filter(q => getPriority(q.id) === want);
   }
   if (state.mode === 'random') {
     arr = [...arr].sort(() => Math.random() - 0.5);
+  } else if (state.mode === 'priority') {
+    arr = arr
+      .map((q, i) => ({ q, i, p: getPriority(q.id) }))
+      .sort((a, b) => (b.p - a.p) || (a.i - b.i))
+      .map(x => x.q);
   }
   state.list = arr;
   state.idx = 0;
@@ -478,7 +705,28 @@ function setMode(m) {
   document.querySelectorAll('.mode-tab').forEach(el => {
     el.classList.toggle('active', el.dataset.mode === m);
   });
+  if (m === 'priority') {
+    if (state.priorityFilter === '0') state.priorityFilter = 'all';
+    const curHasPrio = getChapterQuestions().some(
+      q => (q.typeName || '未分类') === state.typeName && getPriority(q.id) > 0
+    );
+    if (!curHasPrio) {
+      const inChapter = getChapterQuestions().find(q => getPriority(q.id) > 0);
+      if (inChapter) {
+        state.typeName = inChapter.typeName || '未分类';
+      } else {
+        const anyPrio = state.questions.find(q => getPriority(q.id) > 0);
+        if (anyPrio) {
+          state.chapter = 'all';
+          state.typeName = anyPrio.typeName || '未分类';
+        }
+      }
+    }
+  }
+  renderChapters();
+  renderTabs();
   buildList();
+  updateHeader();
 }
 
 function switchType(tn) {
@@ -491,6 +739,10 @@ function updateStats() {
   document.getElementById('stTotal').textContent = state.questions.length;
   document.getElementById('stRight').textContent = Object.keys(state.right).length;
   document.getElementById('stWrong').textContent = Object.keys(state.wrong).length;
+  const stPriority = document.getElementById('stPriority');
+  if (stPriority) {
+    stPriority.textContent = state.questions.filter(q => getPriority(q.id) > 0).length;
+  }
   document.getElementById('stFav').textContent = Object.keys(state.fav).length;
 }
 
@@ -506,6 +758,35 @@ function render() {
           <button class="empty-btn" onclick="clearSearch()">清除搜索</button>
         </div>
       </div>`;
+    } else if (state.mode === 'priority' || state.priorityFilter !== 'all') {
+      const want = state.priorityFilter !== 'all' ? Number(state.priorityFilter) : null;
+      const bankHits = state.questions.filter(q => {
+        const p = getPriority(q.id);
+        return want != null ? p === want : p > 0;
+      }).length;
+      if (bankHits > 0) {
+        content.innerHTML = `<div class="empty">
+          <div>当前筛选下暂无符合该优先级的题目（全题库共 ${bankHits} 题）</div>
+          <div class="empty-actions">
+            <button class="empty-btn primary" onclick="jumpToPriorityMatch()">在全题库中查看</button>
+            ${state.priorityFilter !== 'all' ? '<button class="empty-btn" onclick="clearPriorityFilter()">清除筛选</button>' : ''}
+          </div>
+        </div>`;
+      } else if (state.mode === 'priority' && state.priorityFilter === 'all') {
+        content.innerHTML = `<div class="empty">
+          <div>还没有标记复习优先级的题目，点击题目右上角星星即可标记（1~3 星）</div>
+          <div class="empty-actions">
+            <button class="empty-btn primary" onclick="setMode('practice')">返回顺序练习</button>
+          </div>
+        </div>`;
+      } else {
+        content.innerHTML = `<div class="empty">
+          <div>当前暂无符合该优先级筛选的题目</div>
+          <div class="empty-actions">
+            <button class="empty-btn" onclick="clearPriorityFilter()">查看全部</button>
+          </div>
+        </div>`;
+      }
     } else {
       content.innerHTML = `<div class="empty">${
         state.mode === 'wrong' ? '错题本为空，快去刷题吧！' :
@@ -587,7 +868,10 @@ function renderChoice(q, content) {
     : '';
   content.innerHTML = `
     <div class="card">
-      <span class="q-tag">${questionTag(q)}</span>
+      <div class="q-card-head">
+        <span class="q-tag">${questionTag(q)}</span>
+        <div class="q-card-head-right">${renderPriorityPicker(q)}</div>
+      </div>
       ${passageHtml}
       <div class="q-stem">${stemHtml}</div>
       ${imagesHtml}
@@ -648,7 +932,10 @@ function renderFillBlank(q, content) {
   const isFav = state.fav[q.id];
   content.innerHTML = `
     <div class="card">
-      <span class="q-tag">${escapeHtml(q.unit || '')} · 选词填空${isAnswerEdited(q)?' ✎':''}</span>
+      <div class="q-card-head">
+        <span class="q-tag">${escapeHtml(q.unit || '')} · 选词填空${isAnswerEdited(q)?' ✎':''}</span>
+        <div class="q-card-head-right">${renderPriorityPicker(q)}</div>
+      </div>
       <div class="word-bank" id="wordBank">
         ${q.wordBank.map(w => `<div class="word-chip" data-l="${w.letter}" onclick="useWord('${w.letter}')">${w.letter}. ${escapeHtml(w.text)}</div>`).join('')}
       </div>
@@ -942,7 +1229,10 @@ function renderFreeFill(q, content) {
     <div class="card">
       <div class="q-card-head">
         <span class="q-tag">${questionTag(q)}</span>
-        ${hasBlanks ? `<button type="button" class="btn-mode-toggle ${isInputMode ? 'active' : ''}" onclick="toggleFreeFillMode()">${isInputMode ? '👁 点空模式' : '✎ 填空自测'}</button>` : ''}
+        <div class="q-card-head-right">
+          ${renderPriorityPicker(q)}
+          ${hasBlanks ? `<button type="button" class="btn-mode-toggle ${isInputMode ? 'active' : ''}" onclick="toggleFreeFillMode()">${isInputMode ? '👁 点空模式' : '✎ 填空自测'}</button>` : ''}
+        </div>
       </div>
       ${(q.images && q.images.length) ? q.images.map(src =>
         `<div class="ff-image"><img src="${escapeHtml(src)}" alt="题目配图"></div>`).join('') : ''}
@@ -1010,7 +1300,10 @@ function renderEssay(q, content) {
 
   content.innerHTML = `
     <div class="card essay-card">
-      <span class="q-tag">${questionTag(q)}</span>
+      <div class="q-card-head">
+        <span class="q-tag">${questionTag(q)}</span>
+        <div class="q-card-head-right">${renderPriorityPicker(q)}</div>
+      </div>
       ${titleHtml}
       <div class="essay-stem">${escapeHtml(q.stem || '')}</div>
       ${subQsHtml}
@@ -1234,12 +1527,49 @@ function openQmap() {
   title.textContent = `${q.typeName || '题目'} · 共 ${state.list.length} 题 · 题目导航`;
 
   let html = '';
-  if (state.mode === 'random') {
+  const renderQmapTile = (item, idx, fallbackLabel, extraTitle) => {
+    const p = getPriority(item.id);
+    const meta = PRIORITY_META[p];
+    const cls = [
+      'qmap-item',
+      idx === state.idx ? 'current' : '',
+      p > 0 ? `prio-${p}` : '',
+    ].filter(Boolean).join(' ');
+    const label = item.number != null ? item.number : fallbackLabel;
+    const tipParts = [];
+    if (extraTitle) tipParts.push(extraTitle);
+    if (meta) tipParts.push(meta.name);
+    const titleAttr = tipParts.length ? ` title="${escapeHtml(tipParts.join(' · '))}"` : '';
+    const stars = meta ? `<span class="qmap-stars">${meta.stars}</span>` : '';
+    return `<div class="${cls}"${titleAttr} onclick="jumpTo(${idx})"><span class="qmap-num">${escapeHtml(label)}</span>${stars}</div>`;
+  };
+
+  if (state.mode === 'priority') {
+    const byPrio = { 3: [], 2: [], 1: [] };
+    state.list.forEach((item, idx) => {
+      const p = getPriority(item.id);
+      if (byPrio[p]) byPrio[p].push({ item, idx });
+    });
+    for (const p of [3, 2, 1]) {
+      const items = byPrio[p];
+      if (items.length === 0) continue;
+      const meta = PRIORITY_META[p];
+      html += `<div class="qmap-group">
+        <div class="qmap-group-title">${meta.stars} ${meta.name}<span>${items.length} 题</span></div>
+        <div class="qmap-items">
+          ${items.map(({ item, idx }) => renderQmapTile(item, idx, idx + 1, item.chapter || '')).join('')}
+        </div>
+      </div>`;
+    }
+  } else if (state.mode === 'random') {
     html += '<div class="qmap-items">';
     state.list.forEach((item, idx) => {
-      let cls = 'qmap-item';
-      if (idx === state.idx) cls += ' current';
-      html += `<div class="${cls}" onclick="jumpTo(${idx})">${idx + 1}</div>`;
+      const p = getPriority(item.id);
+      const meta = PRIORITY_META[p];
+      const cls = ['qmap-item', idx === state.idx ? 'current' : '', p > 0 ? `prio-${p}` : ''].filter(Boolean).join(' ');
+      const titleAttr = meta ? ` title="${escapeHtml(meta.name)}"` : '';
+      const stars = meta ? `<span class="qmap-stars">${meta.stars}</span>` : '';
+      html += `<div class="${cls}"${titleAttr} onclick="jumpTo(${idx})"><span class="qmap-num">${idx + 1}</span>${stars}</div>`;
     });
     html += '</div>';
   } else {
@@ -1261,10 +1591,7 @@ function openQmap() {
       }
       html += '<div class="qmap-items">';
       for (const { item, idx } of group.items) {
-        let cls = 'qmap-item';
-        if (idx === state.idx) cls += ' current';
-        const label = item.number != null ? item.number : idx + 1;
-        html += `<div class="${cls}" onclick="jumpTo(${idx})">${escapeHtml(label)}</div>`;
+        html += renderQmapTile(item, idx, idx + 1);
       }
       html += '</div></div>';
     }
@@ -1318,6 +1645,8 @@ function resetImportForm() {
   document.getElementById('importFile').value = '';
   document.getElementById('importText').value = '';
   document.getElementById('importName').value = '';
+  const setDefEl = document.getElementById('importSetDefault');
+  if (setDefEl) setDefEl.checked = false;
   document.getElementById('importPreview').style.display = 'none';
   document.getElementById('importPreview').innerHTML = '';
   document.getElementById('importActions').style.display = 'none';
@@ -1437,13 +1766,16 @@ function confirmImport() {
     alert('没有可导入的题目');
     return;
   }
+  const setAsDefault = !!(document.getElementById('importSetDefault') && document.getElementById('importSetDefault').checked);
   const targetId = document.getElementById('importTarget').value;
   if (targetId === '__new__') {
     saveUserBank(pendingBank);
+    if (setAsDefault) localStorage.setItem(LS.defaultBank, String(pendingBank.id));
     localStorage.setItem(LS.activeBank, pendingBank.id);
     closeImport();
     loadBank(pendingBank.id);
   } else {
+    if (setAsDefault) localStorage.setItem(LS.defaultBank, String(targetId));
     appendToBank(targetId, pendingBank.questions);
   }
 }
@@ -1493,9 +1825,10 @@ function closeImport(e) {
 function deleteBankUI(bankId) {
   if (!confirm('删除此题库？相关答题记录也会清除。')) return;
   deleteBank(bankId);
-  if (state.bank && state.bank.id === bankId) {
-    localStorage.setItem(LS.activeBank, 'default');
-    loadBank('default');
+  if (state.bank && String(state.bank.id) === String(bankId)) {
+    const nextId = getEffectiveDefaultBankId();
+    localStorage.setItem(LS.activeBank, nextId);
+    loadBank(nextId);
   } else {
     renderBankSelect();
   }
@@ -1643,6 +1976,7 @@ function saveState() {
   localStorage.setItem(LS.wrong(state.bank.id), JSON.stringify(state.wrong));
   localStorage.setItem(LS.right(state.bank.id), JSON.stringify(state.right));
   localStorage.setItem(LS.fav(state.bank.id), JSON.stringify(state.fav));
+  localStorage.setItem(LS.priority(state.bank.id), JSON.stringify(state.priority));
   localStorage.setItem(LS.answers(state.bank.id), JSON.stringify(state.editedAnswers));
 
   // API 同步（fire-and-forget）：仅对 API 题库同步题目内容
@@ -1669,6 +2003,12 @@ document.addEventListener('keydown', (e) => {
   if (state.list.length === 0) return;
   const q = state.list[state.idx];
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  // Alt+0..3 设置复习优先级（所有题型通用，包括编程题）
+  if (e.altKey && !e.ctrlKey && !e.metaKey && /^Digit[0-3]$/.test(e.code)) {
+    setPriority(Number(e.code.slice(-1)));
+    e.preventDefault();
+    return;
+  }
   if (q.type === 'programming') return;
 
   // A-O 字母键选词（选词填空）
@@ -1694,7 +2034,7 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   // 数字键 1-6 选择选项（单选 1-4，多选 1-6）
-  if (/^[1-6]$/.test(e.key) && !state.answered && !q.wordBank && q.type !== 'freefill' && q.type !== 'essay') {
+  if (/^[1-6]$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey && !state.answered && !q.wordBank && q.type !== 'freefill' && q.type !== 'essay') {
     const letters = q.options ? q.options.map(o => o.letter) : [];
     const idx = parseInt(e.key) - 1;
     if (idx < letters.length) {
@@ -1710,6 +2050,8 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') { nextQ(); e.preventDefault(); }
   // F 收藏
   else if (e.key === 'f' || e.key === 'F') { toggleFav(); e.preventDefault(); }
+  // P 循环切换复习优先级
+  else if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'p' || e.key === 'P')) { cyclePriority(); e.preventDefault(); }
 });
 
 // ---------- 用户状态 UI ----------
@@ -1759,12 +2101,25 @@ window.addEventListener('auth:logout', () => {
   // 无论是否登录都要渲染用户 UI（登录按钮 / 用户信息）
   updateUserUI();
 
-  let activeId = localStorage.getItem(LS.activeBank);
-  if (!localStorage.getItem('ultra_pythonDefaultSet')) {
-    if (!activeId || activeId === 'default') activeId = 'python-programming';
-    localStorage.setItem(LS.activeBank, activeId);
-    localStorage.setItem('ultra_pythonDefaultSet', '1');
+  const configuredDefault = getConfiguredDefaultBankId();
+  let targetId = '';
+  if (configuredDefault && hasBankById(configuredDefault)) {
+    targetId = configuredDefault;
+    localStorage.setItem(LS.activeBank, targetId);
+  } else {
+    targetId = localStorage.getItem(LS.activeBank) || '';
+    if (!localStorage.getItem('ultra_pythonDefaultSet')) {
+      if (!targetId || targetId === 'default') targetId = FALLBACK_DEFAULT_BANK_ID;
+      localStorage.setItem(LS.activeBank, targetId);
+      localStorage.setItem('ultra_pythonDefaultSet', '1');
+    }
+    if (!targetId || !hasBankById(targetId)) {
+      targetId = FALLBACK_DEFAULT_BANK_ID;
+    }
   }
-  activeId = activeId || 'python-programming';
-  await loadBank(activeId);
+  const ok = await loadBank(targetId, { silent: true });
+  if (!ok && targetId !== FALLBACK_DEFAULT_BANK_ID) {
+    localStorage.setItem(LS.activeBank, FALLBACK_DEFAULT_BANK_ID);
+    await loadBank(FALLBACK_DEFAULT_BANK_ID);
+  }
 })();

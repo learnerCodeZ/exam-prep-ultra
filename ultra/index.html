@@ -40,6 +40,7 @@
     </button>
   </div>
   <div class="sidebar-footer">
+    <div class="sidebar-default-bar" id="sidebarDefaultBar"></div>
     <div class="sidebar-stats" id="sidebarStats"></div>
   </div>
 </div>
@@ -49,18 +50,22 @@
     <div class="stat-card total"><div class="num" id="stTotal">0</div><div class="lbl">总题数</div></div>
     <div class="stat-card right" hidden><div class="num" id="stRight">0</div><div class="lbl">已答对</div></div>
     <div class="stat-card wrong" hidden><div class="num" id="stWrong">0</div><div class="lbl">错题</div></div>
+    <div class="stat-card priority" onclick="setMode('priority')" title="点击进入优先复习"><div class="num" id="stPriority">0</div><div class="lbl">待复习 ★</div></div>
     <div class="stat-card"><div class="num" id="stFav">0</div><div class="lbl">收藏</div></div>
   </div>
 
   <div class="mode-tabs">
     <div class="mode-tab active" data-mode="practice" onclick="setMode('practice')">顺序练习</div>
     <div class="mode-tab" data-mode="random" onclick="setMode('random')">随机刷题</div>
+    <div class="mode-tab" data-mode="priority" onclick="setMode('priority')">优先复习</div>
     <div class="mode-tab" data-mode="fav" onclick="setMode('fav')">收藏夹</div>
   </div>
 
   <div class="chapter-bar" id="chapterBar" style="display:none"></div>
 
   <div class="tabs" id="tabs"></div>
+
+  <div class="priority-bar" id="priorityBar"></div>
 
   <div class="search-bar" id="searchBar">
     <span class="search-icon" aria-hidden="true">🔍</span>
@@ -97,6 +102,10 @@
           <option value="__new__">新建题库</option>
         </select>
       </div>
+      <label class="import-default-opt">
+        <input type="checkbox" id="importSetDefault">
+        <span>导入后设为默认题库</span>
+      </label>
       <div id="importPreview" style="display:none"></div>
       <div id="importActions" style="display:none;margin-top:10px">
         <button onclick="confirmImport()" style="padding:8px 20px;background:#4a90d9;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px">确认导入</button>
@@ -114,7 +123,7 @@
       <div class="help-section">
         <h4>快速开始</h4>
         <ol>
-          <li>打开页面即可刷题，默认题库已内置</li>
+          <li>打开页面即进入默认题库，可在侧栏将任意题库设为默认</li>
           <li>点左上角 ☰ 打开侧栏，切换题库</li>
           <li>选答案后立即显示对错和正确答案</li>
         </ol>
@@ -142,6 +151,8 @@
           <tr><td><kbd>1</kbd>-<kbd>4</kbd></td><td>选择选项</td></tr>
           <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>上一题 / 下一题</td></tr>
           <tr><td><kbd>F</kbd></td><td>收藏 / 取消收藏</td></tr>
+          <tr><td><kbd>P</kbd></td><td>切换复习优先级（低 → 中 → 高 → 清除）</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>1</kbd>~<kbd>3</kbd></td><td>设置 1~3 星优先级（<kbd>Alt</kbd>+<kbd>0</kbd> 清除）</td></tr>
           <tr><td><kbd>Space</kbd></td><td>展开 / 隐藏答案（填空 / 大题）</td></tr>
           <tr><td><kbd>A</kbd>-<kbd>O</kbd></td><td>选词填空选词</td></tr>
         </table>
@@ -149,6 +160,8 @@
       <div class="help-section">
         <h4>其他功能</h4>
         <ul>
+          <li><b>复习优先级</b>：点击题目右上角星星标记 1~3 星（低/中/高），可在“优先复习”模式按优先级从高到低复习</li>
+          <li><b>设置默认题库</b>：在侧栏点击题库旁的图钉按钮，或导入时勾选“导入后设为默认题库”（支持内置与自定义题库）</li>
           <li><b>编辑答案</b>：答题后点 ✎ 可修改正确答案</li>
           <li><b>重命名题库</b>：侧栏题库旁 ✎ 按钮</li>
           <li><b>题目导航</b>：点中间的题号，跳转到任意题目</li>

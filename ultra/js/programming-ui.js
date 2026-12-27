@@ -284,7 +284,10 @@ function renderProgramming(q, content) {
 
   content.innerHTML = `
     <div class="card prog-card">
-      <span class="q-tag">${questionTag(q)}</span>
+      <div class="q-card-head">
+        <span class="q-tag">${questionTag(q)}</span>
+        <div class="q-card-head-right">${renderPriorityPicker(q)}</div>
+      </div>
       <h2 class="prog-title">${escapeHtml(q.title || '')}</h2>
       <div class="prog-desc">${q.description || ''}</div>
       ${samplesHtml}
