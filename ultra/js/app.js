@@ -1285,10 +1285,14 @@ function renderEssay(q, content) {
     const ansBody = q.answer
       ? `<div class="essay-answer-body">${escapeHtml(q.answer)}</div>`
       : (!hasKeyPoints ? '<div class="essay-answer-body">暂无参考答案</div>' : '');
+    const answerImagesHtml = (Array.isArray(q.answerImages) && q.answerImages.length)
+      ? q.answerImages.map(src => `<div class="ff-image"><img src="${escapeHtml(src)}" alt="参考解答配图"></div>`).join('')
+      : '';
     answerSectionHtml = `
       <div class="essay-answer">
         <div class="essay-box-title">✅ 参考答案</div>
         ${ansBody}
+        ${answerImagesHtml}
         ${metaHtml}
       </div>`;
   } else if (!showKeyPoints) {
