@@ -11,6 +11,7 @@ const BUILTIN_BANKS = {
   wsn: { name: '无线传感器网络', path: 'data/wsn.json', icon: '📡' },
   'iot-comm': { name: '物联网通信技术', path: 'data/iot-comm.json', icon: '📶' },
   'co-arch': { name: '计算机组成原理', path: 'data/co-arch.json', icon: '💻' },
+  xigai: { name: '习近平新时代中国特色社会主义概论', path: 'data/xigai.json', icon: '📕' },
   default: { name: '大学英语4', path: 'data/default.json', icon: '📚' },
 };
 const builtinCounts = {};
